@@ -79,6 +79,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.6/dist/jquery.fancybox.min.css" />
   <link rel="stylesheet" href="css/items.css">
   <link rel="stylesheet" href="css/21cgeekv2.css">
+  <link rel="stylesheet" href="css/xgen-experience.css">
   <script src="https://code.jquery.com/jquery-3.3.1.min.js"
     integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8=" crossorigin="anonymous">
     </script>
@@ -86,425 +87,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Bebas+Neue&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css"
     integrity="sha384-UHRtZLI+pbxtHCWp1t77Bi1L4ZtiqrqD80Kn4Z8NTSRyMA2Fd33n5dQ8lWUE00s/" crossorigin="anonymous">
-  <style>
-    :root {
-      /* --bg:#0b0d12; */
-      --bg: #060118;
-      --ink: #e7ecf3;
-      --muted: #9aa3af;
-      --accent: #22d3ee;
-      --panel: #11052f;
-      --line: #1e2230;
-      --radius: 18px;
-      --shadow: 0 12px 30px rgba(0, 0, 0, .35);
-      --maxw: 1140px;
-    }
-
-    * {
-      box-sizing: border-box
-    }
-
-    html,
-    body {
-      height: 100%
-    }
-
-    body {
-      margin: 0;
-      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
-      background:
-        radial-gradient(1200px 600px at 80% -10%, rgba(34, 211, 238, .08), transparent 60%),
-        radial-gradient(1000px 800px at 20% -20%, rgba(99, 102, 241, .08), transparent 60%),
-        var(--bg);
-      color: var(--ink)
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration: none
-    }
-
-    a:hover {
-      text-decoration: underline
-    }
-
-    .wrap {
-      max-width: var(--maxw);
-      margin: 0 auto;
-      padding: 24px
-    }
-
-    /* Nav */
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 10px 0
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px
-    }
-
-    .brand h1 {
-      font-family: "Bebas Neue", Inter, sans-serif;
-      letter-spacing: .02em;
-      font-size: 36px;
-      margin: 0
-    }
-
-    .nav ul {
-      display: flex;
-      gap: 16px;
-      list-style: none;
-      padding: 0;
-      margin: 0
-    }
-
-    /* .chip{border:1px solid var(--line); padding: 20px; border-radius:999px; color:var(--muted)} */
-    .chip {
-      border: 1px solid var(--line);
-      height: 30px;
-      width: 40px;
-      padding: 2px;
-      border-radius: 999px;
-      background-color: #fff;
-    }
-
-    .nav a {
-      color: var(--ink)
-    }
-
-    .nav a:hover {
-      color: var(--accent)
-    }
-
-    /* Hero */
-    .hero {
-      display: grid;
-      grid-template-columns: 1.25fr .75fr;
-      gap: 28px;
-      align-items: center;
-      margin-top: 8px
-    }
-
-    .eyebrow {
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 12px
-    }
-
-    .title {
-      font-family: "Bebas Neue", Inter, sans-serif;
-      font-size: 68px;
-      line-height: .92;
-      margin: 10px 0 6px
-    }
-
-    .lede {
-      font-size: 18px;
-      color: #c7d0dc;
-      line-height: 1.75
-    }
-
-    .signals-row {
-      font-size: 16px;
-      color: #aab6c5;
-      margin-top: 12px;
-      letter-spacing: 0.02em;
-      line-height: 1.6
-    }
-
-    .signals-sub {
-      font-size: 14px;
-      color: #9aa3af;
-      margin-top: 8px;
-      line-height: 1.6
-    }
-
-    .kv {
-      background: linear-gradient(135deg, #101521 0%, #121826 55%, #0b1220 100%);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      min-height: 240px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      box-shadow: var(--shadow);
-      padding: 20px
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 10px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      color: #d1e7f8;
-      background: #0e1420;
-      margin: 6px 8px 0 0;
-      font-size: 13px
-    }
-
-    /* Sections */
-    section {
-      margin-top: 28px
-    }
-
-    .panel {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow)
-    }
-
-    h2 {
-      font-size: 28px;
-      margin: 0 0 12px
-    }
-
-    h3 {
-      font-size: 18px;
-      margin: 16px 0 6px
-    }
-
-    p {
-      color: #c7d0dc;
-      line-height: 1.8;
-      font-size: 15.5px
-    }
-
-    .grid {
-      display: grid;
-      gap: 18px
-    }
-
-    .g-2 {
-      grid-template-columns: 1fr 1fr
-    }
-
-    .g-3 {
-      grid-template-columns: repeat(3, 1fr)
-    }
-
-    .callout {
-      border-left: 3px solid var(--accent);
-      padding-left: 14px;
-      margin: 12px 0
-    }
-
-    .meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px
-    }
-
-    .tags {
-      margin-top: 10px
-    }
-
-    .tag {
-      display: inline-block;
-      padding: .35rem .6rem;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      color: var(--muted);
-      margin: .2rem .25rem .2rem 0;
-      font-size: 12px
-    }
-
-    /* Cards & lists */
-    .stat {
-      background: rgba(255, 255, 255, .02);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 14px
-    }
-
-    .stat h3 {
-      margin: 0;
-      font-size: 24px
-    }
-
-    .stat p {
-      margin: 4px 0 0;
-      color: var(--muted)
-    }
-
-    .skills {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px
-    }
-
-    .skill {
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 12px;
-      text-align: center;
-      background: rgba(255, 255, 255, .02)
-    }
-
-    .skill b {
-      display: block;
-      font-size: 15px;
-      margin-top: 4px
-    }
-
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px
-    }
-
-    /* Stats inline layout */
-    .stats-inline {
-      display: flex;
-      gap: 18px;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap
-    }
-
-    .stats-inline .stat {
-      flex: 1 1 0;
-      min-width: 0;
-      text-align: center
-    }
-
-    @media (min-width:980px) {
-
-      /* On desktop widths keep all stats on a single line */
-      .stats-inline {
-        flex-wrap: nowrap
-      }
-    }
-
-    .thumb {
-      position: relative;
-      overflow: hidden;
-      border-radius: 14px;
-      border: 1px solid var(--line);
-      background: #0e1420
-    }
-
-    .thumb img {
-      width: 100%;
-      display: block;
-      height: auto
-    }
-
-    .thumb a.view {
-      position: absolute;
-      inset: auto 10px 10px auto;
-      background: var(--accent);
-      color: #0b0d12;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 10px;
-      text-decoration: none
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 24px;
-      text-align: center;
-      margin-top: 20px;
-    }
-
-    .stat b {
-      font-family: "Bebas Neue", Inter, sans-serif;
-      font-size: 56px;
-      color: var(--accent);
-      display: inline-block;
-    }
-
-    .stat span {
-      font-size: 24px;
-      vertical-align: top;
-      color: var(--accent);
-    }
-
-    .stat p {
-      color: var(--muted);
-      font-size: 14px;
-      margin-top: 4px;
-      letter-spacing: .03em;
-    }
-
-
-    /* Footer / CTA */
-    .cta {
-      display: inline-block;
-      margin-top: 10px;
-      color: var(--bg);
-      background: var(--accent);
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-weight: 700;
-      text-decoration: none
-    }
-
-    footer {
-      margin: 40px 0 12px;
-      color: var(--muted);
-      font-size: 13px;
-      text-align: center
-    }
-
-    /* Motion */
-    .reveal {
-      opacity: 0;
-      transform: translateY(8px);
-      animation: rise .7s ease forwards
-    }
-
-    .d1 {
-      animation-delay: .08s
-    }
-
-    .d2 {
-      animation-delay: .16s
-    }
-
-    .d3 {
-      animation-delay: .24s
-    }
-
-    @keyframes rise {
-      to {
-        opacity: 1;
-        transform: none
-      }
-    }
-
-    /* Responsive */
-    @media (max-width:980px) {
-      .hero {
-        grid-template-columns: 1fr
-      }
-
-      .g-2,
-      .g-3,
-      .skills,
-      .gallery {
-        grid-template-columns: 1fr
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="css/signal.css">
 
 </head>
 
@@ -513,8 +100,18 @@
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K3GT2BRL" height="0" width="0"
       style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
-  <div class="wrap">
-    <!-- NAV -->
+  <!-- LANDING (Signal style) -->
+  <div class="sig-landing">
+    <aside class="sig-left" aria-label="Identity">
+      <div class="sig-micro"><span>XRIS.NET™</span><span>// 01 SIGNAL</span></div>
+      <p class="sig-giant" aria-hidden="true">Xris</p>
+      <div class="sig-id">
+        <img src="assets/img/ironxris_sqred.gif" alt="Chris (Xris) Parsell">
+        <p class="sig-data">PARSELL, C.<br>PRODUCT · UX · STRATEGY<br>EMMY 2024 / WEBBY<br>NEW YORK</p>
+      </div>
+      <div class="sig-hazard" aria-hidden="true"></div>
+    </aside>
+    <div class="sig-right">
     <nav class="nav">
       <div class="brand">
         <span class="chip">
@@ -601,7 +198,6 @@
       </ul>
     </nav>
 
-    <!-- HERO -->
     <header class="hero">
       <div class="reveal">
         <div class="eyebrow">Product · UX · Strategy</div>
@@ -623,74 +219,52 @@
       </div>
       <div class="kv reveal d1">
         <div>
-          <h3 style="font-family:'Bebas Neue',Inter,sans-serif; font-size:44px; margin:0;">Product Design for the way
+          <h3>Product Design for the way
             you want to work</h3>
-          <p style="color:#aab6c5; margin:8px 0 0">Role-based dashboards, consistent patterns, and actionable insights
+          <p>Role-based dashboards, consistent patterns, and actionable insights
             across surfaces.</p>
         </div>
       </div>
     </header>
-     <section>
-      <!-- PORTFOLIO Highlight -->
-      <!-- GENERATIVE PORTFOLIO PROMPT (landing version B: fill-in sentence) -->
-      <section id="generate" class="xgen panel reveal" aria-labelledby="xgen-title">
-        <style>
-          .xgen{background:#1b1b1b;border-color:#2a2a2a;padding:clamp(22px,4vw,40px)}
-          .xgen-top{display:flex;align-items:center;gap:14px}
-          .xgen-top img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:1px solid #3a3a3a}
-          .xgen-top p{margin:0}.xgen-name{font-weight:600;font-size:17px;color:#fafafa}.xgen-sub{font-size:13px;color:#a3a3a3}
-          .xgen-lede{margin:32px 0 14px;font-size:15px;color:#a3a3a3}
-          .xgen-big{margin:0;font-size:clamp(30px,4.2vw,52px);line-height:1.2;font-weight:600;letter-spacing:-.035em;color:#fafafa}
-          .xgen-big.dim{color:#737373}.xgen-big .word{color:#fafafa;border-bottom:3px solid #525252}
-          .xgen-chips{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
-          .xgen-chip{font:inherit;font-size:clamp(17px,1.9vw,22px);font-weight:600;min-height:50px;padding:0 18px;border-radius:12px;cursor:pointer;border:2px dashed #525252;background:transparent;color:#a3a3a3}
-          .xgen-chip[aria-pressed=true]{border:2px solid #fafafa;background:#fafafa;color:#171717}
-          .xgen-themes{display:flex;gap:8px;margin-top:12px}
-          .xgen-theme{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #525252;background:#262626;color:#fafafa;cursor:pointer}
-          .xgen-theme[aria-pressed=true]{border-color:#fafafa}
-          .xgen-go{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:36px}
-          .xgen-go a.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:12px;background:#ebebeb;color:#171717;font-weight:600;font-size:17px;text-decoration:none}
-          .xgen-go p{margin:0;font-size:13px;color:#a3a3a3}.xgen-go p a{color:#fafafa;text-decoration:underline}
-          .xgen :focus-visible{outline:2px solid #22d3ee;outline-offset:3px}
-        </style>
-        <div class="xgen-top">
-          <img src="assets/img/ironxris_sqred.gif" alt="">
-          <div><p class="xgen-name">Xris Parsell</p><p class="xgen-sub">xris.net · A generative portfolio</p></div>
-        </div>
-        <p class="xgen-lede">Building the conditions &amp; craft for product teams to do their best work.</p>
-        <h2 class="xgen-big" id="xgen-title">I'd like to see how Xris approaches</h2>
-        <div class="xgen-chips" role="group" aria-label="Topics">
-          <button type="button" class="xgen-chip" aria-pressed="true">Design Leadership</button>
-          <button type="button" class="xgen-chip" aria-pressed="false">Systems Thinking</button>
-          <button type="button" class="xgen-chip" aria-pressed="false">Enterprise UX</button>
-          <button type="button" class="xgen-chip" aria-pressed="false">UX Measurement</button>
-        </div>
-        <p class="xgen-big dim">in a <span class="word" id="xgen-word">Neutral</span> mood.</p>
-        <div class="xgen-themes" role="group" aria-label="Theme">
-          <button type="button" class="xgen-theme" aria-pressed="true">Neutral</button>
-          <button type="button" class="xgen-theme" aria-pressed="false">Matcha</button>
-        </div>
-        <div class="xgen-go">
-          <a class="btn" href="#portfolio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m21.6 2.4-19.2 19.2M14 4V2M20 10h2M17.6 6.4 19 5M10 4V2M4 10H2M6.4 6.4 5 5"/></svg>Generate my experience</a>
-          <p>AI shapes the framing, never the approved <a href="./about/">facts about Xris</a>.</p>
-        </div>
-        <script>
-          (function () {
-            var s = document.getElementById('generate');
-            s.querySelectorAll('.xgen-chip').forEach(function (b) {
-              b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); });
-            });
-            var themes = s.querySelectorAll('.xgen-theme');
-            themes.forEach(function (b) {
-              b.addEventListener('click', function () {
-                themes.forEach(function (t) { t.setAttribute('aria-pressed', t === b); });
-                document.getElementById('xgen-word').textContent = b.textContent;
-              });
-            });
-          })();
-        </script>
-      </section>
+    </div>
+  </div>
 
+  <!-- GENERATIVE PORTFOLIO PROMPT (Signal style) -->
+  <section id="generate" class="sig-gen" aria-labelledby="xgen-title">
+    <div class="sig-gen-in">
+      <p class="sig-label">A generative portfolio / 生成 — tune the signal</p>
+      <h2 class="sig-gen-title" id="xgen-title">Building the conditions <span>&amp;</span> craft for product teams to do their best work.</h2>
+      <p class="sig-label">Pick any topics</p>
+      <div class="sig-tiles" role="group" aria-label="Topics">
+        <button type="button" class="xgen-chip" data-topic="Design Leadership" aria-pressed="true"><b aria-hidden="true">DL</b><span>Design Leadership</span></button>
+        <button type="button" class="xgen-chip" data-topic="Systems Thinking" aria-pressed="false"><b aria-hidden="true">ST</b><span>Systems Thinking</span></button>
+        <button type="button" class="xgen-chip" data-topic="Enterprise UX" aria-pressed="false"><b aria-hidden="true">EX</b><span>Enterprise UX</span></button>
+        <button type="button" class="xgen-chip" data-topic="UX Measurement" aria-pressed="false"><b aria-hidden="true">UM</b><span>UX Measurement</span></button>
+      </div>
+      <div class="sig-row">
+        <div class="sig-seg" role="group" aria-label="Mood">
+          <button type="button" class="xgen-theme" data-theme="Neutral" aria-pressed="true">NEUTRAL</button>
+          <button type="button" class="xgen-theme" data-theme="Matcha" aria-pressed="false">MATCHA</button>
+        </div>
+        <a class="sig-go" href="#portfolio" data-xgen-go>Generate my experience <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="sig-note">AI shapes the framing, never the approved <a href="./about/">facts about Xris</a>.</p>
+    </div>
+    <script>
+      (function () {
+        var s = document.getElementById('generate');
+        s.querySelectorAll('.xgen-chip').forEach(function (b) {
+          b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); });
+        });
+        var themes = s.querySelectorAll('.xgen-theme');
+        themes.forEach(function (b) {
+          b.addEventListener('click', function () { themes.forEach(function (t) { t.setAttribute('aria-pressed', t === b); }); });
+        });
+      })();
+    </script>
+  </section>
+
+  <div class="wrap">
       <section id="portfolio" class="panel reveal">
         <h2>Selected Work: 2024 Paris Olympics App</h2>
         <p class="lede">Delivering a dynamic, metadata-driven experience for live, replay, and highlight coverage</p>
@@ -785,7 +359,7 @@
 
 
       <!-- App Stats -->
-      <section class="panel" style="margin-top:60px;">
+      <section class="panel sig-field" style="margin-top:60px;">
         <h2>The 2024 Paris Olympics App By the Numbers</h2>
         <p style="margin-bottom:24px;">A snapshot of Chris Parsell’s impact across enterprise UX, design systems, and
           large-scale media experiences.</p>
@@ -872,6 +446,7 @@
     crossorigin="anonymous"></script>
   <script src="js/script.js"></script>
   <script src="js/recent-blog-posts.js"></script>
+  <script src="js/xgen-experience.js" defer></script>
 </body>
 
 </html>
