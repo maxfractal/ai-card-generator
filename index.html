@@ -605,10 +605,8 @@
     <header class="hero">
       <div class="reveal">
         <div class="eyebrow">Product · UX · Strategy</div>
-        <h2 class="title">Designing calm in complex systems</h2>
-        <p class="lede">Senior Product & UX leader shipping award-winning platforms across streaming, cloud, and SaaS. I
-          build metadata-driven experiences, scalable design systems, and role-based workflows that help teams move
-          faster with confidence. Designing Systems - not just screens.</p>
+        <h2 class="title">Designing Agentic Experiences that keep People in Control</h2>
+        <p class="lede">Senior Product & UX leader shipping award-winning application platforms across streaming, cloud, and mobile. I build AI-driven experiences, scalable design systems, and role-based workflows that help teams move faster with confidence. Designing Systems - not just screens.</p>
         <p class="signals-row">Design systems expertise · Multi-platform UI/UX fluency · Client + brand experience</p>
         <p class="signals-sub">Building scalable systems and experiences across streaming, enterprise, and consumer platforms for global brands.</p>
         <div class="meta">
@@ -634,6 +632,65 @@
     </header>
      <section>
       <!-- PORTFOLIO Highlight -->
+      <!-- GENERATIVE PORTFOLIO PROMPT (landing version B: fill-in sentence) -->
+      <section id="generate" class="xgen panel reveal" aria-labelledby="xgen-title">
+        <style>
+          .xgen{background:#1b1b1b;border-color:#2a2a2a;padding:clamp(22px,4vw,40px)}
+          .xgen-top{display:flex;align-items:center;gap:14px}
+          .xgen-top img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:1px solid #3a3a3a}
+          .xgen-top p{margin:0}.xgen-name{font-weight:600;font-size:17px;color:#fafafa}.xgen-sub{font-size:13px;color:#a3a3a3}
+          .xgen-lede{margin:32px 0 14px;font-size:15px;color:#a3a3a3}
+          .xgen-big{margin:0;font-size:clamp(30px,4.2vw,52px);line-height:1.2;font-weight:600;letter-spacing:-.035em;color:#fafafa}
+          .xgen-big.dim{color:#737373}.xgen-big .word{color:#fafafa;border-bottom:3px solid #525252}
+          .xgen-chips{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+          .xgen-chip{font:inherit;font-size:clamp(17px,1.9vw,22px);font-weight:600;min-height:50px;padding:0 18px;border-radius:12px;cursor:pointer;border:2px dashed #525252;background:transparent;color:#a3a3a3}
+          .xgen-chip[aria-pressed=true]{border:2px solid #fafafa;background:#fafafa;color:#171717}
+          .xgen-themes{display:flex;gap:8px;margin-top:12px}
+          .xgen-theme{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #525252;background:#262626;color:#fafafa;cursor:pointer}
+          .xgen-theme[aria-pressed=true]{border-color:#fafafa}
+          .xgen-go{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:36px}
+          .xgen-go a.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:12px;background:#ebebeb;color:#171717;font-weight:600;font-size:17px;text-decoration:none}
+          .xgen-go p{margin:0;font-size:13px;color:#a3a3a3}.xgen-go p a{color:#fafafa;text-decoration:underline}
+          .xgen :focus-visible{outline:2px solid #22d3ee;outline-offset:3px}
+        </style>
+        <div class="xgen-top">
+          <img src="assets/img/ironxris_sqred.gif" alt="">
+          <div><p class="xgen-name">Xris Parsell</p><p class="xgen-sub">xris.net · A generative portfolio</p></div>
+        </div>
+        <p class="xgen-lede">Building the conditions &amp; craft for product teams to do their best work.</p>
+        <h2 class="xgen-big" id="xgen-title">I'd like to see how Xris approaches</h2>
+        <div class="xgen-chips" role="group" aria-label="Topics">
+          <button type="button" class="xgen-chip" aria-pressed="true">Design Leadership</button>
+          <button type="button" class="xgen-chip" aria-pressed="false">Systems Thinking</button>
+          <button type="button" class="xgen-chip" aria-pressed="false">Enterprise UX</button>
+          <button type="button" class="xgen-chip" aria-pressed="false">UX Measurement</button>
+        </div>
+        <p class="xgen-big dim">in a <span class="word" id="xgen-word">Neutral</span> mood.</p>
+        <div class="xgen-themes" role="group" aria-label="Theme">
+          <button type="button" class="xgen-theme" aria-pressed="true">Neutral</button>
+          <button type="button" class="xgen-theme" aria-pressed="false">Matcha</button>
+        </div>
+        <div class="xgen-go">
+          <a class="btn" href="#portfolio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m21.6 2.4-19.2 19.2M14 4V2M20 10h2M17.6 6.4 19 5M10 4V2M4 10H2M6.4 6.4 5 5"/></svg>Generate my experience</a>
+          <p>AI shapes the framing, never the approved <a href="./about/">facts about Xris</a>.</p>
+        </div>
+        <script>
+          (function () {
+            var s = document.getElementById('generate');
+            s.querySelectorAll('.xgen-chip').forEach(function (b) {
+              b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); });
+            });
+            var themes = s.querySelectorAll('.xgen-theme');
+            themes.forEach(function (b) {
+              b.addEventListener('click', function () {
+                themes.forEach(function (t) { t.setAttribute('aria-pressed', t === b); });
+                document.getElementById('xgen-word').textContent = b.textContent;
+              });
+            });
+          })();
+        </script>
+      </section>
+
       <section id="portfolio" class="panel reveal">
         <h2>Selected Work: 2024 Paris Olympics App</h2>
         <p class="lede">Delivering a dynamic, metadata-driven experience for live, replay, and highlight coverage</p>
@@ -663,33 +720,10 @@
       </section>
           <section>
       <!-- Blog Post -->
-        <section id="portfolio" class="panel reveal">
+        <section id="recent-blog-posts-section" class="panel reveal">
           <h2>Recent Blog Posts</h2>
-          <div class="gallery" style="margin-top:12px">
-            <figure class="thumb">
-              <div style="padding:20px; text-align:center;">
-                <h3 style="margin:0 0 10px; font-size:18px;"><a href="https://www.xris.net/21cgeek/post1" target="_blank">Post Title 1</a></h3>
-                <p style="color:#aab6c5; font-size:14px;">Brief description of the first post.</p>
-              </div>
-            </figure>
-            <figure class="thumb">
-              <div style="padding:20px; text-align:center;">
-                <h3 style="margin:0 0 10px; font-size:18px;"><a href="https://www.xris.net/21cgeek/post2" target="_blank">Post Title 2</a></h3>
-                <p style="color:#aab6c5; font-size:14px;">Brief description of the second post.</p>
-              </div>
-            </figure>
-            <figure class="thumb">
-              <div style="padding:20px; text-align:center;">
-                <h3 style="margin:0 0 10px; font-size:18px;"><a href="https://www.xris.net/21cgeek/post3" target="_blank">Post Title 3</a></h3>
-                <p style="color:#aab6c5; font-size:14px;">Brief description of the third post.</p>
-              </div>
-            </figure>
-            <figure class="thumb">
-              <div style="padding:20px; text-align:center;">
-                <h3 style="margin:0 0 10px; font-size:18px;"><a href="https://www.xris.net/21cgeek/post3" target="_blank">Post Title 4</a></h3>
-                <p style="color:#aab6c5; font-size:14px;">Brief description of the fourth post.</p>
-              </div>
-            </figure>
+          <div id="recent-blog-posts" class="gallery" style="margin-top:12px" aria-live="polite" aria-busy="true">
+            <p style="color:#aab6c5;">Loading recent posts…</p>
           </div>
         </section>
       </section>
@@ -837,6 +871,7 @@
     integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa"
     crossorigin="anonymous"></script>
   <script src="js/script.js"></script>
+  <script src="js/recent-blog-posts.js"></script>
 </body>
 
 </html>
