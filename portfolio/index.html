@@ -14,116 +14,70 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chris Parsell Portfolio</title>
   <link rel="stylesheet" href="../css/21cgeek.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/signal.css">
   <style>
-    body {
-      font-family: system-ui, sans-serif;
-      background-color: #080e1e;
-      color: #e0e4f0;
-      margin: 0;
-      padding: 2rem;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    main {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .case h1 {
-      font-size: 1.8rem;
-      margin-bottom: 1rem;
-      color: #e0e4f0;
-    }
-
-    ul {
-      list-style: none;
-      padding: 0;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 1.5rem;
-    }
-
-    li {
-      position: relative;
-      aspect-ratio: 3 / 2;
-      background: linear-gradient(145deg, #1a2340, #101830);
-      border-radius: 16px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    li:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.7),
-                  0 0 12px rgba(64, 128, 255, 0.25);
-    }
-
-    li a {
-      font-weight: 600;
-      font-size: 1rem;
-      color: #e8ebf7;
-      text-align: center;
-      display: block;
-      width: 100%;
-      height: 100%;
-      padding: 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      letter-spacing: 0.5px;
-    }
-
-    li a:hover {
-      color: #7ab6ff;
-    }
-
-    .card2 {
-      position:relative;
-      width:100%;
-      height:100%;
-      min-height:240px;
-      overflow:hidden;
-      background:#eef1f6"
-    }
-    #grain5ajsh2 {
-      inset:0;
-      width:100%;
-      height:100%;
-      
-    }
+    /* Portfolio index — Signal style (shares tokens with ../css/signal.css) */
+    body{padding:0}
+    .pf-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:14px clamp(16px,3.5vw,44px);border-bottom:2px solid var(--ink)}
+    .pf-home{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:2px solid var(--ink);color:var(--ink);font:700 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+    .pf-home:hover{background:var(--ink);color:var(--bg)}
+    .pf-micro{font:700 11px/1.4 var(--mono);letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+    .pf-hero{background:var(--cyan);color:var(--bg);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px;padding:28px clamp(16px,3.5vw,44px) 22px;overflow:hidden}
+    .case h1{margin:0;font-weight:900;font-stretch:62%;font-size:clamp(96px,13vw,190px);line-height:.78;letter-spacing:-.02em;text-transform:uppercase;color:var(--bg)}
+    .pf-meta{margin:0;color:var(--bg);font:700 11px/1.6 var(--mono);letter-spacing:.06em;text-align:right}
+    .pf-hazard{height:22px;background:repeating-linear-gradient(-45deg,var(--bg) 0 10px,var(--cyan) 10px 20px)}
+    main{max-width:var(--maxw);margin:0 auto;padding:clamp(24px,4vw,48px) clamp(16px,3.5vw,44px)}
+    .case{display:contents}
+    .pf-label{margin:0 0 14px;font:700 11px/1 var(--mono);letter-spacing:.12em;color:var(--cyan);text-transform:uppercase}
+    main ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+    main li{position:relative;min-height:220px;background:var(--panel);border:2px solid var(--line);border-radius:0;box-shadow:none;overflow:hidden;display:flex;transition:background .15s,border-color .15s}
+    main li:hover{transform:none;border-color:var(--cyan);box-shadow:none}
+    main li a{display:flex;flex-direction:column;justify-content:space-between;gap:20px;width:100%;padding:16px;color:var(--ink);text-align:left;letter-spacing:0}
+    main li:hover{background:var(--cyan)}main li:hover a,main li:hover .pn{color:var(--bg)}
+    .pn{font:700 11px/1.4 var(--mono);letter-spacing:.08em;color:var(--cyan);text-transform:uppercase}
+    .pt{font-weight:900;font-stretch:72%;font-size:clamp(26px,2.4vw,34px);line-height:.95;text-transform:uppercase;overflow-wrap:anywhere}
+    .pa{align-self:flex-end;font-size:28px;line-height:1}
+    main li.card2{align-items:flex-end;padding:16px;color:var(--bg);font-weight:900;font-stretch:72%;font-size:26px;line-height:.95;text-transform:uppercase;background:linear-gradient(135deg,var(--cyan),var(--mag));border-color:var(--mag)}
+    main li.card2:hover{background:linear-gradient(135deg,var(--mag),var(--cyan))}
+    .portfolio:empty,.portfolio h1:empty{display:none}
+    .pf-lab{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px clamp(16px,3.5vw,44px);border-top:2px solid var(--ink);font:700 11px/1.4 var(--mono);letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+    @media (max-width:640px){.pf-hero{grid-template-columns:1fr}.pf-meta{text-align:left}}
   </style>
 </head>
 <body>
-  <a href="../">home</a>
-  <main>
-    <div class="case">
+  <div class="pf-bar">
+    <a class="pf-home" href="../"><span aria-hidden="true">←</span> home</a>
+    <span class="pf-micro">XRIS.NET™ // 02 WORK INDEX</span>
+  </div>
+  <div class="case">
+    <div class="pf-hero">
       <h1>Projects</h1>
+      <p class="pf-meta">CHRIS (XRIS) PARSELL<br>PRODUCT · UX · STRATEGY<br>SELECTED WORK / CASE STUDIES</p>
+    </div>
+    <div class="pf-hazard" aria-hidden="true"></div>
+    <main>
+      <p class="pf-label">// Select a project</p>
       <ul>
-        <li><a href="./nbc/index.html">NBC Universal</a></li>
-        <li><a href="./aws/uc/index.html">Utility Centers: Amazon Web Services (AWS)</a></li>
+        <li><a href="./nbc/index.html"><span class="pn">P-01 / NBCUniversal · Streaming · Olympics</span><span class="pt">NBC Universal</span><span class="pa" aria-hidden="true">→</span></a></li>
+        <li><a href="./aws/uc/index.html"><span class="pn">P-02 / AWS · Console UX</span><span class="pt">Utility Centers: Amazon Web Services (AWS)</span><span class="pa" aria-hidden="true">→</span></a></li>
         <!-- <li><a href="./nbc/design_system/gallery.html">2026 Milan Olympics Design System(TVE)</a></li> -->
         <!--  <li><a href="./aws/index.html">Amazon Web Services</a></li> -->
-        <li><a href="./cogstate/lila/index.html">Cogstate Mobile App</a></li>
-        <li><a href="./cogstate/islt/index.html">Improving UX for Cognitive Testing in Clinical Trials</a></li>
-        <li><a href="./etouches/eselect/">eSelect: Academic Call for Papers Tool</a></li>
-        <li><a href="./usatoday/">USA Today Sports – Digital Media Group</a></li>
-        <li >
-          <a href="./usatoday/">Template Card – Digital Media Design</a></li>
-        <li class="card2" id="grain5ajsh2">Template Card2 - Gradient BG</li>  
+        <li><a href="./cogstate/lila/index.html"><span class="pn">P-03 / Cogstate · Mobile · Health</span><span class="pt">Cogstate Mobile App</span><span class="pa" aria-hidden="true">→</span></a></li>
+        <li><a href="./cogstate/islt/index.html"><span class="pn">P-04 / Cogstate · Clinical UX</span><span class="pt">Improving UX for Cognitive Testing in Clinical Trials</span><span class="pa" aria-hidden="true">→</span></a></li>
+        <li><a href="./etouches/eselect/"><span class="pn">P-05 / etouches · SaaS</span><span class="pt">eSelect: Academic Call for Papers Tool</span><span class="pa" aria-hidden="true">→</span></a></li>
+        <li><a href="./usatoday/"><span class="pn">P-06 / USA Today · Digital media</span><span class="pt">USA Today Sports – Digital Media Group</span><span class="pa" aria-hidden="true">→</span></a></li>
+        <li><a href="./usatoday/"><span class="pn">P-07 / Template</span><span class="pt">Template Card – Digital Media Design</span><span class="pa" aria-hidden="true">→</span></a></li>
+        <li class="card2" id="grain5ajsh2">Template Card2 - Gradient BG</li>
       </ul>
-    </div>
-    <div class="portfolio">
-      <h1 class="card"></h1>
-    </div>
-  </main>
+      <div class="portfolio">
+        <h1 class="card"></h1>
+      </div>
+    </main>
+  </div>
+  <div class="pf-lab" aria-hidden="true"><span>// Gradient lab — experiment</span><span>XRIS.NET™ // END OF INDEX</span></div>
   <!-- Gradient Lab gradient (animated): thesmallsquare.com/tools/gradient-lab -->
 <div style="position:relative;width:100%;height:100%;min-height:240px;overflow:hidden;background:#eef1f6">
   <canvas id="grain5ajsh" style="position:absolute;inset:0;width:100%;height:100%;display:block" aria-hidden="true"></canvas>

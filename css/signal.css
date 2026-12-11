@@ -16,9 +16,16 @@ p{color:var(--ink);line-height:1.65;font-size:16px}
 .sig-left{position:sticky;top:0;height:100vh;align-self:start;background:var(--cyan);color:var(--bg);padding:24px clamp(16px,3vw,36px);display:flex;flex-direction:column;gap:20px;overflow:hidden}
 .sig-micro{display:flex;justify-content:space-between;font:700 11px/1 var(--mono);letter-spacing:.06em}
 .sig-giant{margin:0;font-weight:900;font-stretch:62%;font-size:clamp(110px,12vw,200px);line-height:.78;letter-spacing:-.02em;text-transform:uppercase;color:var(--bg)}
-.sig-id{display:flex;gap:16px;align-items:flex-end}
-.sig-id img{width:clamp(120px,11vw,170px);aspect-ratio:1;object-fit:cover;display:block;border:3px solid var(--bg);background:var(--bg);flex:none}
-.sig-data{margin:0;font:700 11px/1.6 var(--mono);color:var(--bg);letter-spacing:.04em}
+/* ID card: photo + stats as one dark card sitting on the cyan field */
+.sig-id{display:flex;flex-direction:column;background:var(--bg);border:2px solid var(--bg);color:var(--ink)}
+.sig-id-head{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-bottom:1px solid var(--line);font:700 10px/1 var(--mono);letter-spacing:.12em;color:var(--cyan)}
+.sig-id-body{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;padding:12px}
+.sig-id img{width:clamp(120px,11vw,170px);aspect-ratio:1;object-fit:cover;display:block;border:2px solid var(--cyan);background:var(--panel)}
+.sig-data{margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0;font:700 11px/1.35 var(--mono);letter-spacing:.04em}
+.sig-data div+div{border-top:1px solid var(--line);padding-top:7px}
+.sig-data dt{margin:0 0 3px;font-weight:700;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.sig-data dd{margin:0;color:var(--ink);text-transform:uppercase;overflow-wrap:anywhere}
+.sig-data .hl dd{color:var(--cyan)}
 .sig-hazard{margin-top:auto;height:28px;background:repeating-linear-gradient(-45deg,var(--bg) 0 10px,transparent 10px 20px)}
 .sig-right{padding:24px clamp(16px,3.5vw,48px) 40px;display:flex;flex-direction:column;gap:28px;min-width:0}
 
@@ -133,6 +140,7 @@ footer::after{content:"XRIS.NET™ // END OF SIGNAL";color:var(--cyan)}
   .stats-inline .stat:nth-child(2){border-right:0}
 }
 @media (max-width:640px){
+  .sig-id-body{grid-template-columns:1fr}.sig-id img{width:140px}
   .sig-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
   .gallery{grid-template-columns:1fr}
   .xgen-chip{min-height:112px}
