@@ -74,8 +74,14 @@ p{color:var(--ink);line-height:1.65;font-size:16px}
 .xgen-theme{font:700 12px/1 var(--mono);letter-spacing:.06em;min-height:60px;padding:0 18px;border:0;cursor:pointer;background:transparent;color:var(--ink);border-radius:0}
 .xgen-theme[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .sig-go{flex:1 1 300px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:0 22px;background:var(--mag);color:var(--bg)!important;font-weight:900;font-stretch:110%;font-size:clamp(18px,1.8vw,24px);text-transform:uppercase;text-decoration:none}
-.sig-go:hover{background:var(--ink)}
-.sig-go span{font-size:1.3em}
+.sig-go{--go-ease:cubic-bezier(.22,1,.36,1);box-shadow:inset 0 0 0 2px transparent,0 0 0 var(--mag);transition:transform .45s var(--go-ease),box-shadow .45s var(--go-ease),background-color .35s ease,color .35s ease;will-change:transform}
+.sig-go:hover,.sig-go:focus-visible{background:var(--bg);color:var(--cyan)!important;transform:translate(-4px,-4px);box-shadow:inset 0 0 0 2px var(--cyan),4px 4px 0 var(--mag)}
+.sig-go span{display:inline-block;font-size:1.3em;transition:transform .45s var(--go-ease)}
+.sig-go:hover span,.sig-go:focus-visible span{animation:sig-nudge 1.2s cubic-bezier(.45,0,.55,1) .15s infinite}
+@keyframes sig-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}
+.sig-label.sig-pick{transition:color .35s ease}
+.sig-gen-in:has(.sig-go:hover) .sig-pick,.sig-gen-in:has(.sig-go:focus-visible) .sig-pick{color:var(--cyan)}
+@media (prefers-reduced-motion:reduce){.sig-go{transition:none}.sig-go:hover,.sig-go:focus-visible{transform:none}.sig-go:hover span,.sig-go:focus-visible span{animation:none}}
 .sig-note{margin:0;font-size:13px;color:var(--muted)}.sig-note a{color:var(--ink);text-decoration:underline}
 
 /* ---------- sections ---------- */
