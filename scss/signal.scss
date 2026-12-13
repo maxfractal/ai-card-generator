@@ -1,0 +1,10 @@
+// xris.net "Signal" style: source for css/signal.css.
+// Partials load in cascade order; keep _responsive last.
+@use "signal/tokens";
+@use "signal/landing";
+@use "signal/nav";
+@use "signal/hero";
+@use "signal/generate";
+@use "signal/sections";
+@use "signal/motion";
+@use "signal/responsive";

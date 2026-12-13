@@ -1,0 +1,62 @@
+/* xris.net — "Signal" style (option C).
+   Flat colour fields, hard edges, condensed heavy type, mono micro-labels.
+   Cyan #00d2ff + magenta #ff2e88 on near-black #0b0d12. */
+:root {
+  --bg:#0b0d12;
+  --ink:#f2f2ee;
+  --muted:#a7aab3;
+  --cyan:#00d2ff;
+  --mag:#ff2e88;
+  --panel:#13161d;
+  --line:#2c303a;
+  --accent:#00d2ff;
+  --radius:0;
+  --shadow:none;
+  --maxw:1240px;
+  --sans:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+a {
+  color: var(--cyan);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.wrap {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 clamp(16px, 3.5vw, 44px) 24px;
+  counter-reset: sec 1;
+}
+
+p {
+  color: var(--ink);
+  line-height: 1.65;
+  font-size: 16px;
+}

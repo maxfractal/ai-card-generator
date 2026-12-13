@@ -1,0 +1,22 @@
+@media (max-width: 600px) {
+  #xgen .band, #xgen .fact {
+    grid-template-columns: 1fr;
+  }
+  #xgen .band .num {
+    border: 0;
+    padding: 20px 16px 0;
+  }
+  #xgen .fact .id {
+    border: 0;
+    padding: 18px 16px 0;
+  }
+  #xgen .hide-s {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #xgen *, #xgen *::before, #xgen *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

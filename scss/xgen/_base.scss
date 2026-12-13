@@ -1,0 +1,211 @@
+/* Generated experience overlay for the "Generate my experience" prompt.
+   Everything is scoped under #xgen so it never touches the rest of the site. */
+#xgen {
+  --bg:#1b1b1b;
+  --ink:#fafafa;
+  --muted:#a3a3a3;
+  --line:rgba(250,250,250,.22);
+  --soft:rgba(255,255,255,.08);
+  --alt:#222;
+  --band:#ebebeb;
+  --bandink:#171717;
+  --card:#fff;
+  --cardink:#171717;
+  --btn:#ebebeb;
+  --btnink:#171717;
+  --r:10px;
+  --display:Inter,system-ui,sans-serif;
+  --dw:700;
+  --dls:-.04em;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  display: none;
+}
+
+#xgen[data-skin=matcha] {
+  --bg:#f0f0e0;
+  --ink:#3e481d;
+  --muted:#5f6b37;
+  --line:rgba(62,72,29,.35);
+  --soft:rgba(62,72,29,.07);
+  --alt:#e4e5d2;
+  --band:#3e481d;
+  --bandink:#f0f0e0;
+  --card:#2f3517;
+  --cardink:#f0f0e0;
+  --btn:#3e481d;
+  --btnink:#fff;
+  --r:999px;
+  --display:Georgia,"Times New Roman",serif;
+  --dw:700;
+  --dls:-.02em;
+}
+
+#xgen.open {
+  display: block;
+}
+
+#xgen *, #xgen *::before, #xgen *::after {
+  box-sizing: border-box;
+}
+
+#xgen a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+#xgen button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+#xgen h1, #xgen h2, #xgen h3, #xgen p {
+  margin: 0;
+}
+
+/* shield from the homepage's global section / p / footer rules */
+#xgen section, #xgen .view, #xgen article, #xgen footer, #xgen header {
+  margin: 0;
+}
+
+#xgen p, #xgen h1, #xgen h2, #xgen h3, #xgen li, #xgen footer, #xgen small, #xgen span {
+  color: inherit;
+  text-align: left;
+}
+
+#xgen-dlg p, #xgen-dlg h2, #xgen-dlg small, #xgen-dlg div {
+  color: inherit;
+  text-align: left;
+}
+
+#xgen :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+#xgen .k {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+#xgen .view {
+  display: none;
+}
+
+#xgen .view.on {
+  display: block;
+}
+
+/* loading */
+#xgen .load {
+  min-height: 100vh;
+  background: var(--band);
+  color: var(--bandink);
+  padding: clamp(80px, 18vh, 160px) max(8vw, 20px);
+}
+
+#xgen .load h2 {
+  font: var(--dw) clamp(40px, 7vw, 56px)/1.05 var(--display);
+  letter-spacing: var(--dls);
+  margin: 10px 0 36px;
+}
+
+#xgen .steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 560px;
+}
+
+#xgen .steps li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  font-size: 15px;
+  opacity: 0.45;
+  transition: opacity 0.3s;
+}
+
+#xgen .steps li.act, #xgen .steps li.done {
+  opacity: 1;
+}
+
+#xgen .dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  border-right-color: transparent;
+  flex: none;
+}
+
+#xgen .act .dot {
+  animation: xgen-spin 0.8s linear infinite;
+}
+
+#xgen .done .dot {
+  border-right-color: currentColor;
+  background: radial-gradient(currentColor 35%, transparent 40%);
+}
+
+@keyframes xgen-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* chrome */
+#xgen .chrome {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px max(4vw, 16px);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+#xgen .chrome .sub {
+  font-size: 14px;
+  margin-top: 3px;
+  opacity: 0.8;
+}
+
+#xgen .acts {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+#xgen .pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: var(--soft);
+  border-radius: var(--r);
+  padding: 0 16px;
+  min-height: 42px;
+  font-weight: 500;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+#xgen .pill svg {
+  width: 16px;
+  height: 16px;
+}

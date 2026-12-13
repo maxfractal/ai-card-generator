@@ -1,0 +1,194 @@
+/* ---------- generate band (option C tiles) ---------- */
+.sig-gen {
+  background: var(--panel);
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  margin: 0;
+}
+
+.sig-gen-in {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: clamp(28px, 4vw, 48px) clamp(16px, 3.5vw, 44px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sig-label {
+  margin: 0;
+  font: 700 11px/1.4 var(--mono);
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.sig-gen-title {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(30px, 3.6vw, 50px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  max-width: 24ch;
+  color: var(--ink);
+}
+
+.sig-gen-title span {
+  color: var(--mag);
+}
+
+.sig-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.xgen-chip {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  text-align: left;
+  font: inherit;
+  min-height: 140px;
+  padding: 12px;
+  cursor: pointer;
+  border: 2px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 0;
+}
+
+.xgen-chip b {
+  font-weight: 900;
+  font-stretch: 62%;
+  font-size: 54px;
+  line-height: 0.9;
+}
+
+.xgen-chip span {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.xgen-chip:hover {
+  border-color: var(--cyan);
+}
+
+.xgen-chip[aria-pressed=true] {
+  background: var(--cyan);
+  border-color: var(--cyan);
+  color: var(--bg);
+}
+
+.sig-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.sig-seg {
+  display: flex;
+  border: 2px solid var(--ink);
+}
+
+.xgen-theme {
+  font: 700 12px/1 var(--mono);
+  letter-spacing: 0.06em;
+  min-height: 60px;
+  padding: 0 18px;
+  border: 0;
+  cursor: pointer;
+  background: transparent;
+  color: var(--ink);
+  border-radius: 0;
+}
+
+.xgen-theme[aria-pressed=true] {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.sig-go {
+  flex: 1 1 300px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 64px;
+  padding: 0 22px;
+  background: var(--mag);
+  color: var(--bg) !important;
+  font-weight: 900;
+  font-stretch: 110%;
+  font-size: clamp(18px, 1.8vw, 24px);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+// Hover/focus motion: lift up-left, cyan text + outline, magenta offset shadow, bouncing arrow
+.sig-go {
+  --go-ease:cubic-bezier(.22,1,.36,1);
+  box-shadow: inset 0 0 0 2px transparent, 0 0 0 var(--mag);
+  transition: transform 0.45s var(--go-ease), box-shadow 0.45s var(--go-ease), background-color 0.35s ease, color 0.35s ease;
+  will-change: transform;
+
+  &:hover, &:focus-visible {
+    background: var(--bg);
+    color: var(--cyan) !important;
+    transform: translate(-4px, -4px);
+    box-shadow: inset 0 0 0 2px var(--cyan), 4px 4px 0 var(--mag);
+  }
+
+  span {
+    display: inline-block;
+    font-size: 1.3em;
+    transition: transform 0.45s var(--go-ease);
+  }
+
+  &:hover span, &:focus-visible span {
+    animation: sig-nudge 1.2s cubic-bezier(0.45, 0, 0.55, 1) 0.15s infinite;
+  }
+}
+
+
+@keyframes sig-nudge {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(7px);
+  }
+}
+.sig-label.sig-pick {
+  transition: color 0.35s ease;
+}
+
+.sig-gen-in:has(.sig-go:hover) .sig-pick, .sig-gen-in:has(.sig-go:focus-visible) .sig-pick {
+  color: var(--cyan);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sig-go {
+    transition: none;
+  }
+  .sig-go:hover, .sig-go:focus-visible {
+    transform: none;
+  }
+  .sig-go:hover span, .sig-go:focus-visible span {
+    animation: none;
+  }
+}
+.sig-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.sig-note a {
+  color: var(--ink);
+  text-decoration: underline;
+}
