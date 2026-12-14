@@ -1,22 +1,32 @@
-/* Generated experience overlay for the "Generate my experience" prompt.
-   Everything is scoped under #xgen so it never touches the rest of the site. */
+/* Generated experience overlay for the "Generate my experience" prompt, in the Signal style.
+   Everything is scoped under #xgen / #xgen-dlg so it never touches the rest of the site.
+   The case study list (data-skin=mono) only swaps these tokens, so it stays black and white:
+   --field/--onfield = flat colour field, --hot/--onhot = call to action, --sig = accent text on --bg. */
+#xgen, #xgen-dlg {
+  --bg:#0b0d12;
+  --ink:#f2f2ee;
+  --muted:#a7aab3;
+  --line:#2c303a;
+  --panel:#13161d;
+  --field:#00d2ff;
+  --onfield:#0b0d12;
+  --hot:#ff2e88;
+  --onhot:#0b0d12;
+  --sig:#00d2ff;
+  --gut:clamp(16px, 3.5vw, 44px);
+  --edge:max(var(--gut), calc((100% - 1240px) / 2 + var(--gut)));
+  --sans:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+
+#xgen[data-skin=mono], #xgen-dlg[data-skin=mono] {
+  --field:#f2f2ee;
+  --hot:#13161d;
+  --onhot:#f2f2ee;
+  --sig:#f2f2ee;
+}
+
 #xgen {
-  --bg:#1b1b1b;
-  --ink:#fafafa;
-  --muted:#a3a3a3;
-  --line:rgba(250,250,250,.22);
-  --soft:rgba(255,255,255,.08);
-  --alt:#222;
-  --band:#ebebeb;
-  --bandink:#171717;
-  --card:#fff;
-  --cardink:#171717;
-  --btn:#ebebeb;
-  --btnink:#171717;
-  --r:10px;
-  --display:Inter,system-ui,sans-serif;
-  --dw:700;
-  --dls:-.04em;
   position: fixed;
   inset: 0;
   z-index: 9999;
@@ -24,27 +34,8 @@
   overscroll-behavior: contain;
   background: var(--bg);
   color: var(--ink);
-  font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font: 16px/1.6 var(--sans);
   display: none;
-}
-
-#xgen[data-skin=matcha] {
-  --bg:#f0f0e0;
-  --ink:#3e481d;
-  --muted:#5f6b37;
-  --line:rgba(62,72,29,.35);
-  --soft:rgba(62,72,29,.07);
-  --alt:#e4e5d2;
-  --band:#3e481d;
-  --bandink:#f0f0e0;
-  --card:#2f3517;
-  --cardink:#f0f0e0;
-  --btn:#3e481d;
-  --btnink:#fff;
-  --r:999px;
-  --display:Georgia,"Times New Roman",serif;
-  --dw:700;
-  --dls:-.02em;
 }
 
 #xgen.open {
@@ -64,6 +55,7 @@
   font: inherit;
   color: inherit;
   cursor: pointer;
+  border-radius: 0;
 }
 
 #xgen h1, #xgen h2, #xgen h3, #xgen p {
@@ -85,15 +77,24 @@
   text-align: left;
 }
 
-#xgen :focus-visible {
+#xgen :focus-visible, #xgen-dlg :focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
 
+/* drop Bootstrap's blue ring on mouse clicks */
+#xgen button:focus:not(:focus-visible), #xgen-dlg button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* headings take focus from script when a view opens; no ring needed */
+#xgen h1:focus {
+  outline: none;
+}
+
 #xgen .k {
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  font: 700 11px/1.4 var(--mono);
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
@@ -105,66 +106,132 @@
   display: block;
 }
 
-/* loading */
+/* loading: the homepage's split screen, with the picked tiles blown up on the field */
 #xgen .load {
+  display: grid;
+  grid-template-columns: minmax(300px, 38%) minmax(0, 1fr);
   min-height: 100vh;
-  background: var(--band);
-  color: var(--bandink);
-  padding: clamp(80px, 18vh, 160px) max(8vw, 20px);
+}
+
+#xgen .load-l {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 24px clamp(16px, 3vw, 36px);
+  background: var(--field);
+  color: var(--onfield);
+  overflow: hidden;
+}
+
+#xgen .monos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.12em 0.2em;
+  font-weight: 900;
+  font-stretch: 62%;
+  font-size: clamp(110px, 13vw, 210px);
+  line-height: 0.78;
+  letter-spacing: -0.02em;
+}
+
+#xgen .monos.solo {
+  font-size: clamp(160px, 33vw, 560px);
+}
+
+/* hazard bar doubles as the progress bar */
+#xgen .haz {
+  margin-top: auto;
+  height: 28px;
+  border: 2px solid var(--onfield);
+}
+
+#xgen .haz i {
+  display: block;
+  height: 100%;
+  width: calc(var(--step, 0) * 25%);
+  background: repeating-linear-gradient(-45deg, var(--onfield) 0 10px, transparent 10px 20px);
+  transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#xgen .load-r {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  min-width: 0;
+  padding: 24px clamp(16px, 3.5vw, 48px);
+}
+
+#xgen .load-r .k {
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--ink);
 }
 
 #xgen .load h2 {
-  font: var(--dw) clamp(40px, 7vw, 56px)/1.05 var(--display);
-  letter-spacing: var(--dls);
-  margin: 10px 0 36px;
+  font-weight: 900;
+  font-stretch: 72%;
+  font-size: clamp(56px, 9vw, 140px);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin: 0 0 clamp(24px, 4vw, 44px);
 }
 
 #xgen .steps {
   list-style: none;
   margin: 0;
   padding: 0;
-  max-width: 560px;
+  border-bottom: 2px solid var(--line);
 }
 
 #xgen .steps li {
   display: flex;
-  gap: 12px;
+  gap: 16px;
   align-items: center;
-  padding: 12px 0;
-  border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
-  font-size: 15px;
-  opacity: 0.45;
-  transition: opacity 0.3s;
+  min-height: 60px;
+  padding: 10px 14px;
+  border-top: 2px solid var(--line);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--muted);
+  transition: background-color 0.25s, color 0.25s;
 }
 
-#xgen .steps li.act, #xgen .steps li.done {
-  opacity: 1;
+#xgen .steps li.done {
+  color: var(--ink);
+}
+
+#xgen .steps li.act {
+  background: var(--field);
+  border-color: var(--field);
+  color: var(--onfield);
 }
 
 #xgen .dot {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  border: 1.5px solid currentColor;
-  border-right-color: transparent;
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
   flex: none;
 }
 
 #xgen .act .dot {
-  animation: xgen-spin 0.8s linear infinite;
+  background: currentColor;
+  animation: xgen-blink 0.5s steps(2, jump-none) infinite alternate;
 }
 
 #xgen .done .dot {
-  border-right-color: currentColor;
-  background: radial-gradient(currentColor 35%, transparent 40%);
+  background: var(--sig);
+  border-color: var(--sig);
 }
 
-@keyframes xgen-spin {
+@keyframes xgen-blink {
   to {
-    transform: rotate(360deg);
+    background: transparent;
   }
 }
-/* chrome */
+
+/* top bar */
 #xgen .chrome {
   position: sticky;
   top: 0;
@@ -173,39 +240,63 @@
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  padding: 14px max(4vw, 16px);
+  padding: 12px var(--edge);
   background: var(--bg);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 2px solid var(--ink);
+}
+
+#xgen .chrome > div:first-child {
+  min-width: 0;
+}
+
+#xgen .brandline {
+  font-weight: 900;
+  font-stretch: 85%;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
 }
 
 #xgen .chrome .sub {
-  font-size: 14px;
-  margin-top: 3px;
-  opacity: 0.8;
+  font-size: 13px;
+  line-height: 1.35;
+  margin-top: 5px;
+  color: var(--muted);
 }
 
 #xgen .acts {
   display: flex;
   gap: 8px;
-  flex-wrap: wrap;
-  justify-content: flex-end;
+  flex: none;
 }
 
 #xgen .pill {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  border: 0;
-  background: var(--soft);
-  border-radius: var(--r);
-  padding: 0 16px;
-  min-height: 42px;
-  font-weight: 500;
-  font-size: 15px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid var(--line);
+  background: transparent;
+  font: 700 12px/1 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   text-decoration: none;
+}
+
+#xgen .pill:hover {
+  border-color: var(--sig);
+  color: var(--sig);
 }
 
 #xgen .pill svg {
   width: 16px;
   height: 16px;
+}
+
+#xgen .pill[data-a=close] {
+  font-size: 18px;
 }

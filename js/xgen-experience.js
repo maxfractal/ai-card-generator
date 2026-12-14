@@ -1,6 +1,7 @@
 /* Generated experience for the "Generate my experience" prompt on the xris.net homepage.
-   Reads the chosen topics and mood from #generate, shows a short "composing" screen,
-   then assembles a page from the approved facts below. Edit FACTS / SECTIONS / CASES to change content.
+   Reads the chosen topics and output (Summary or Case studies) from #generate and shows a short "composing" screen.
+   Summary assembles a page from the approved facts below: edit FACTS / SECTIONS / CASES to change content.
+   Case studies lists the portfolio pages tagged with the chosen topics: edit PAGES to add or retag one.
    Every fact cites the page on this site it comes from. */
 (function () {
   'use strict';
@@ -66,7 +67,36 @@
       p: 'A redesign of a cognitive test used in clinical trials, aimed at the mis-taps and unclear test phases behind field data errors.' }
   ];
 
-  var WORDS = ['Matching…', 'Selecting…', 'Shaping…', 'Building…'];
+  // Every portfolio page the "Case studies" output can list. Tags are the topic names used on the homepage tiles.
+  var PAGES = [
+    { t: 'Paris 2024 Olympics App', org: 'NBCUniversal', kind: 'Case study', href: './portfolio/nbc/paris_app/index.html', tags: ['Design Leadership', 'Systems Thinking', 'UX Measurement'],
+      p: 'One metadata-driven Olympics experience for Comcast Xfinity, Verizon Fios, Dish Network and Sling, with its impact on discovery and tune-ins.' },
+    { t: 'Platform Experience Guidelines', org: 'NBCUniversal', kind: 'Case study', href: './portfolio/nbc/px/index.html', tags: ['Design Leadership', 'Systems Thinking', 'Enterprise UX'],
+      p: 'The playbook distribution partners used to build consistent, compliant Paris 2024 Olympic hubs.' },
+    { t: 'Olympic Content Experience', org: 'NBCUniversal', kind: 'Case study', href: './portfolio/nbc/px_system/2024_paris_olympics_platform_exp.html', tags: ['Design Leadership', 'Systems Thinking'],
+      p: 'A shared content language, metadata model and UX writing system for finding and watching the Games on any platform.' },
+    { t: 'AWS Utility Centers', org: 'Amazon Web Services', kind: 'Case study', href: './portfolio/aws/uc/index.html', tags: ['Systems Thinking', 'Enterprise UX', 'UX Measurement'],
+      p: 'Seven role-based Console dashboards that group services by job function, with success defined by task completion, time to resolution and adoption.' },
+    { t: 'International Shopping List Test', org: 'Cogstate', kind: 'Case study', href: './portfolio/cogstate/islt/index.html', tags: ['Enterprise UX', 'UX Measurement'],
+      p: 'Research and redesign of a clinical-trial cognitive test, tracing data errors back to the interface and designing them out.' },
+    { t: 'Lila', org: 'Cogstate', kind: 'Case study', href: './portfolio/cogstate/lila/index.html', tags: ['UX Measurement'],
+      p: 'A voice-enabled memory game that turns a clinical assessment into a calm mobile experience, shaped by interviews and usability testing.' },
+    { t: 'Paris 2024 App Wireframes', org: 'NBCUniversal', kind: 'Wireframes', href: './portfolio/nbc/paris_app/wireframes.html', tags: ['Systems Thinking'],
+      p: 'Early prototypes that set the core architecture: On Now, highlights, sports navigation, athletes and medals.' },
+    { t: 'eSelect', org: 'etouches', kind: 'Prototype', href: './portfolio/etouches/eselect/', tags: ['Enterprise UX'],
+      p: 'A clickable prototype of a SaaS tool for managing academic calls for papers.' },
+    { t: 'NBCUniversal', org: 'NBCUniversal', kind: 'Portfolio page', href: './portfolio/nbc/index.html', tags: ['Design Leadership'],
+      p: 'An overview of the streaming and digital TV work, with every NBCUniversal case study.' },
+    { t: 'Amazon Web Services', org: 'Amazon Web Services', kind: 'Portfolio page', href: './portfolio/aws/index.html', tags: ['Design Leadership', 'Systems Thinking', 'Enterprise UX'],
+      p: 'How UX practice was introduced and put to work in engineering-led teams building for deeply technical users.' }
+  ];
+
+  var LOAD = {
+    summary: { k: 'Composing your portfolio', words: ['Matching…', 'Selecting…', 'Shaping…', 'Building…'],
+      steps: ['Matching your interests to Xris’s experience', 'Selecting the strongest supporting evidence', 'Shaping your narrative', 'Building your experience'] },
+    cases: { k: 'Finding case studies', words: ['Matching…', 'Selecting…', 'Sorting…', 'Building…'],
+      steps: ['Matching your topics to the portfolio', 'Selecting related case studies', 'Sorting by closest match', 'Building your list'] }
+  };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var root, dlg, lastFocus, timer;
 
@@ -77,8 +107,8 @@
     root.setAttribute('aria-modal', 'true');
     root.setAttribute('aria-label', 'Your generated experience');
     root.innerHTML =
-      '<section class="view" data-v="load" aria-live="polite"><div class="load"><p class="k">Composing your portfolio</p><h2 id="xgen-word">Matching…</h2>' +
-      '<ol class="steps"><li><span class="dot"></span>Matching your interests to Xris’s experience</li><li><span class="dot"></span>Selecting the strongest supporting evidence</li><li><span class="dot"></span>Shaping your narrative</li><li><span class="dot"></span>Building your experience</li></ol></div></section>' +
+      '<section class="view" data-v="load" aria-live="polite"><div class="load"><div class="load-l" aria-hidden="true"><div class="monos"></div><div class="haz"><i></i></div></div><div class="load-r"><p class="k" id="xgen-loadk"></p><div><h2 id="xgen-word"></h2>' +
+      '<ol class="steps"></ol></div></div></div></section>' +
       '<section class="view" data-v="exp"></section>' +
       '<section class="view" data-v="facts"></section>';
     document.body.appendChild(root);
@@ -98,18 +128,38 @@
   }
 
   function chrome(sub, back) {
-    return '<header class="chrome"><div><p class="k">Xris Parsell · xris.net</p>' + (sub ? '<p class="sub">' + esc(sub) + '</p>' : '') + '</div><div class="acts">' +
-      (back ? '<button type="button" class="pill" data-a="exp">← <span class="hide-s">Back to your experience</span></button>'
-            : '<button type="button" class="pill" data-a="facts">All facts</button><button type="button" class="pill" data-a="reshape"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg><span class="hide-s">Reshape experience</span></button>') +
+    return '<header class="chrome"><div><p class="brandline">Xris Parsell</p>' + (sub ? '<p class="sub">' + esc(sub) + '</p>' : '') + '</div><div class="acts">' +
+      (back ? '<button type="button" class="pill" data-a="exp" aria-label="Back to your experience">← <span class="hide-s">Back to your experience</span></button>'
+            : '<button type="button" class="pill" data-a="facts">All facts</button><button type="button" class="pill" data-a="reshape" aria-label="Reshape experience"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg><span class="hide-s">Reshape experience</span></button>') +
       '<button type="button" class="pill" data-a="close" aria-label="Close and return to xris.net">✕</button></div></header>';
   }
 
   function evLink(ids, title) {
-    return '<div class="ev"><strong>Evidence behind this</strong><span aria-hidden="true">·</span><button type="button" data-ev="' + ids.join(',') + '" data-t="' + esc(title) + '">' + ids.length + ' approved point' + (ids.length > 1 ? 's' : '') + '</button></div>';
+    return '<div class="ev"><strong>Evidence behind this</strong><button type="button" data-ev="' + ids.join(',') + '" data-t="' + esc(title) + '">' + ids.length + ' approved point' + (ids.length > 1 ? 's' : '') + '</button></div>';
   }
 
   function secLink(l) {
     return l ? '<a class="seclink" href="' + esc(l[1]) + '">' + esc(l[0]) + ' <span aria-hidden="true">→</span></a>' : '';
+  }
+
+  function head(n, s) {
+    return '<div class="bh"><p class="k">// 0' + n + ' ' + esc(s.k) + '</p><h2>' + esc(s.t) + '</h2></div>';
+  }
+
+  function buildCases(topics) {
+    var hits = function (c) { return c.tags.filter(function (t) { return topics.indexOf(t) > -1; }).length; };
+    var list = PAGES.filter(function (c) { return !topics.length || hits(c); }).sort(function (a, b) { return hits(b) - hits(a); });
+    var one = topics.length === 1, lead = topics[0];
+    var name = one ? lead.charAt(0) + lead.slice(1).toLowerCase().replace(/\bux\b/g, 'UX') : '';
+    var count = list.length + ' portfolio page' + (list.length > 1 ? 's' : '') + ' and case studies';
+    root.querySelector('[data-v=exp]').innerHTML = chrome(topics.length ? 'Filtered by ' + topics.join(', ') : 'All topics') +
+      '<div class="lead"><p class="k">Your case studies</p><h1 tabindex="-1">' + (one ? esc(name) + ',<br>case by case.' : topics.length ? 'Case studies,<br>matched to you.' : 'Case studies,<br>the full list.') + '</h1><p>' +
+      count + (one ? ' related to ' + esc(lead) + '.' : topics.length ? ' related to your topics, closest match first.' : ' across every topic.') + '</p></div>' +
+      '<ul class="clist">' + list.map(function (c) {
+        return '<li><a href="' + esc(c.href) + '"><span class="ttl"><span class="org">' + esc(c.org === c.t ? c.kind : c.org + ', ' + c.kind.toLowerCase()) + '</span><span class="ct">' + esc(c.t) + '</span></span>' +
+          '<span class="inf"><span class="cd">' + esc(c.p) + '</span><span class="tp">' + c.tags.map(function (t) { return '<span' + (topics.indexOf(t) > -1 ? ' class="on"' : '') + '>' + esc(t) + '</span>'; }).join('') + '</span></span><span class="ar" aria-hidden="true">→</span></a></li>';
+      }).join('') + '</ul>' +
+      '<footer class="foot"><p>Want a different mix? Change your topics, or switch to Summary for the story behind the work.</p><button type="button" class="again" data-a="reshape">Reshape experience</button></footer>';
   }
 
   function build(topics) {
@@ -121,18 +171,20 @@
       '<div class="lead"><p class="k">Your generated experience</p><h1 tabindex="-1">' + title + '</h1><p>Framed from a bounded set of approved <a href="#" data-a="facts">facts about Xris</a>, each linked to its source on this site.</p></div>';
     order.forEach(function (s, n) {
       var pid = 'xgen-p-' + s.id;
-      html += '<article class="band' + (n === 2 ? ' alt' : '') + '"><div class="num">0' + (n + 1) + '</div><div class="body"><p class="k">' + esc(s.k) + '</p><h2>' + esc(s.t) + '</h2><p class="txt">' + esc(s.p) + '</p>' +
+      html += '<article class="band">' + head(n + 1, s) + '<div class="body"><p class="txt">' + esc(s.p) + '</p>' +
         (s.stats ? '<div class="stats"><div class="stat"><b>70M+</b><span>households reached, Paris 2024</span></div><div class="stat"><b>51%</b><span>increase in tune-ins</span></div><div class="stat"><b>35%</b><span>faster content discovery</span></div><div class="stat"><b>35%</b><span>adoption lift at Cogstate</span></div></div>' : '') +
         '<div class="more"><button type="button" aria-expanded="false" aria-controls="' + pid + '">Tell me more about ' + esc(s.t) + '</button><div class="panel" id="' + pid + '">' + s.m.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</div></div>' +
         evLink(s.ev, s.t) + secLink(s.link) + '</div></article>';
     });
-    html += '<article class="band dark"><div class="num">0' + (order.length + 1) + '</div><div class="body"><p class="k">' + esc(PROOF.k) + '</p><h2>' + esc(PROOF.t) + '</h2><p class="txt">' + esc(PROOF.p) + '</p>' + evLink(PROOF.ev, PROOF.t) +
+    html += '<article class="band dark">' + head(order.length + 1, PROOF) + '<div class="body"><p class="txt">' + esc(PROOF.p) + '</p>' + evLink(PROOF.ev, PROOF.t) + secLink(PROOF.link) + '</div>' +
       '<div class="cases" tabindex="0" role="region" aria-label="Selected case studies">' + CASES.map(function (c) {
-        return '<div class="case"><div class="shot' + (c.img ? '' : ' blank') + '">' + (c.img ? '<img src="' + esc(c.img) + '" alt="" loading="lazy">' : esc(c.t)) + '</div><div class="cb"><h3>' + esc(c.t) + '</h3><p>' + esc(c.p) + '</p>' + evLink(c.ev, c.t) + '<a class="go" href="' + esc(c.href) + '">Read the case study →</a></div></div>';
-      }).join('') + '</div><div class="cnav"><button type="button" data-c="-1" aria-label="Previous case">‹</button><button type="button" data-c="1" aria-label="Next case">›</button></div>' + secLink(PROOF.link) + '</div></article>';
-    html += '<footer class="foot"><p>This experience is assembled only from approved facts about Xris, each traceable to a page on xris.net.</p><button type="button" class="pill" data-a="reshape">Reshape experience</button></footer>';
+        return '<div class="case"><div class="shot' + (c.img ? '' : ' blank') + '">' + (c.img ? '<img src="' + esc(c.img) + '" alt="" loading="lazy">' : esc(c.t)) + '</div><div class="cb"><h3>' + esc(c.t) + '</h3><p>' + esc(c.p) + '</p>' + evLink(c.ev, c.t) + '<a class="go" href="' + esc(c.href) + '">Read the case study <span aria-hidden="true">→</span></a></div></div>';
+      }).join('') + '</div><div class="cnav"><button type="button" data-c="-1" aria-label="Previous case">‹</button><button type="button" data-c="1" aria-label="Next case">›</button></div></article>';
+    html += '<footer class="foot"><p>This experience is assembled only from approved facts about Xris, each traceable to a page on xris.net.</p><button type="button" class="again" data-a="reshape">Reshape experience</button></footer>';
     root.querySelector('[data-v=exp]').innerHTML = html;
+  }
 
+  function buildFacts() {
     var ids = Object.keys(FACTS);
     root.querySelector('[data-v=facts]').innerHTML = chrome('', true) +
       '<div class="fhero"><p class="k">A factual reference</p><h1 tabindex="-1">Facts About <em>Xris.</em></h1><p>The approved facts every generated experience is built from, with the page each one comes from.</p></div>' +
@@ -149,21 +201,29 @@
     if (h) h.focus({ preventScroll: true });
   }
 
-  function open(topics, skin) {
+  function open(topics, mode, monos) {
+    var skin = mode === 'cases' ? 'mono' : 'neutral', load = LOAD[mode];
     if (!root) shell();
     lastFocus = document.activeElement;
     root.setAttribute('data-skin', skin);
     dlg.setAttribute('data-skin', skin);
     root.classList.add('open');
     document.body.classList.add('xgen-lock');
-    build(topics);
+    (mode === 'cases' ? buildCases : build)(topics);
+    buildFacts();
+    root.querySelector('#xgen-loadk').textContent = load.k;
+    root.querySelector('.steps').innerHTML = load.steps.map(function (t) { return '<li><span class="dot"></span>' + esc(t) + '</li>'; }).join('');
+    var mono = root.querySelector('.monos');
+    mono.className = 'monos' + (monos.length > 1 ? '' : ' solo');
+    mono.innerHTML = (monos.length ? monos : ['XR']).map(function (m) { return '<span>' + esc(m) + '</span>'; }).join('');
     show('load');
     var lis = root.querySelectorAll('.steps li'), i = 0;
     var fast = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     clearTimeout(timer);
     (function tick() {
       lis.forEach(function (l, j) { l.className = j < i ? 'done' : j === i ? 'act' : ''; });
-      root.querySelector('#xgen-word').textContent = WORDS[Math.min(i, 3)];
+      root.style.setProperty('--step', i);
+      root.querySelector('#xgen-word').textContent = load.words[Math.min(i, 3)];
       if (i < 4) { i++; timer = setTimeout(tick, fast ? 150 : 850); } else { show('exp'); }
     })();
   }
@@ -210,8 +270,10 @@
     if (!go) return;
     e.preventDefault();
     var sec = document.getElementById('generate');
-    var topics = [].map.call(sec.querySelectorAll('.xgen-chip[aria-pressed=true]'), function (b) { return b.getAttribute('data-topic') || b.textContent.trim(); });
-    var th = sec.querySelector('.xgen-theme[aria-pressed=true]');
-    open(topics, th && (th.getAttribute('data-theme') || th.textContent).trim().toLowerCase() === 'matcha' ? 'matcha' : 'neutral');
+    var picked = sec.querySelectorAll('.xgen-chip[aria-pressed=true]');
+    var monos = [].map.call(picked, function (b) { var m = b.querySelector('b'); return m ? m.textContent.trim() : ''; }).filter(Boolean);
+    var topics = [].map.call(picked, function (b) { return b.getAttribute('data-topic') || b.textContent.trim(); });
+    var mode = sec.querySelector('.xgen-mode[aria-pressed=true]');
+    open(topics, mode && mode.getAttribute('data-mode') === 'cases' ? 'cases' : 'summary', monos);
   });
 })();

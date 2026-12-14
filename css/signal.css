@@ -490,7 +490,7 @@ p {
   border: 2px solid var(--ink);
 }
 
-.xgen-theme {
+.xgen-mode {
   font: 700 12px/1 var(--mono);
   letter-spacing: 0.06em;
   min-height: 60px;
@@ -502,9 +502,22 @@ p {
   border-radius: 0;
 }
 
-.xgen-theme[aria-pressed=true] {
+.xgen-mode[aria-pressed=true] {
   background: var(--ink);
   color: var(--bg);
+}
+
+.xgen-mode:hover:not([aria-pressed=true]) {
+  background: var(--line);
+}
+
+.xgen-mode:focus {
+  outline: none;
+}
+
+.xgen-mode:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
 }
 
 .sig-go {

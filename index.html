@@ -79,7 +79,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.6/dist/jquery.fancybox.min.css" />
   <link rel="stylesheet" href="css/items.css">
   <link rel="stylesheet" href="css/21cgeekv2.css">
-  <link rel="stylesheet" href="css/xgen-experience.css?v=20261213">
+  <link rel="stylesheet" href="css/xgen-experience.css?v=20261214b">
   <script src="https://code.jquery.com/jquery-3.3.1.min.js"
     integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8=" crossorigin="anonymous">
     </script>
@@ -91,7 +91,7 @@
     rel="stylesheet">
   <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css"
     integrity="sha384-UHRtZLI+pbxtHCWp1t77Bi1L4ZtiqrqD80Kn4Z8NTSRyMA2Fd33n5dQ8lWUE00s/" crossorigin="anonymous">
-  <link rel="stylesheet" href="css/signal.css?v=20261213">
+  <link rel="stylesheet" href="css/signal.css?v=20261214">
 
 </head>
 
@@ -250,9 +250,9 @@
         <button type="button" class="xgen-chip" data-topic="UX Measurement" aria-pressed="false"><b aria-hidden="true">UM</b><span>UX Measurement</span></button>
       </div>
       <div class="sig-row">
-        <div class="sig-seg" role="group" aria-label="Mood">
-          <button type="button" class="xgen-theme" data-theme="Neutral" aria-pressed="true">NEUTRAL</button>
-          <button type="button" class="xgen-theme" data-theme="Matcha" aria-pressed="false">MATCHA</button>
+        <div class="sig-seg" role="group" aria-label="What to generate">
+          <button type="button" class="xgen-mode" data-mode="summary" aria-pressed="true">SUMMARY</button>
+          <button type="button" class="xgen-mode" data-mode="cases" aria-pressed="false">CASE STUDIES</button>
         </div>
         <a class="sig-go" href="#portfolio" data-xgen-go>Generate my experience <span aria-hidden="true">→</span></a>
       </div>
@@ -264,9 +264,9 @@
         s.querySelectorAll('.xgen-chip').forEach(function (b) {
           b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); });
         });
-        var themes = s.querySelectorAll('.xgen-theme');
-        themes.forEach(function (b) {
-          b.addEventListener('click', function () { themes.forEach(function (t) { t.setAttribute('aria-pressed', t === b); }); });
+        var modes = s.querySelectorAll('.xgen-mode');
+        modes.forEach(function (b) {
+          b.addEventListener('click', function () { modes.forEach(function (m) { m.setAttribute('aria-pressed', m === b); }); });
         });
       })();
     </script>
@@ -454,7 +454,7 @@
     crossorigin="anonymous"></script>
   <script src="js/script.js"></script>
   <script src="js/recent-blog-posts.js"></script>
-  <script src="js/xgen-experience.js" defer></script>
+  <script src="js/xgen-experience.js?v=20261214b" defer></script>
 </body>
 
 </html>

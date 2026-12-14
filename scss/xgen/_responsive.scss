@@ -1,17 +1,62 @@
-@media (max-width: 600px) {
-  #xgen .band, #xgen .fact {
-    grid-template-columns: 1fr;
+@media (max-width: 980px) {
+  #xgen .load {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
   }
-  #xgen .band .num {
-    border: 0;
-    padding: 20px 16px 0;
+  #xgen .load-l {
+    padding-bottom: 16px;
   }
-  #xgen .fact .id {
-    border: 0;
-    padding: 18px 16px 0;
+  #xgen .monos, #xgen .monos.solo {
+    font-size: clamp(96px, 28vw, 200px);
   }
+  #xgen .load-r {
+    justify-content: flex-start;
+  }
+  #xgen .band {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #xgen .clist a {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  #xgen .clist .inf {
+    grid-column: 1;
+  }
+  #xgen .clist .ar {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  #xgen .cases {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 8px;
+  }
+  #xgen .case {
+    scroll-snap-align: start;
+    flex: 0 0 min(360px, 86%);
+  }
+  #xgen .cnav {
+    display: flex;
+  }
+}
+@media (max-width: 640px) {
   #xgen .hide-s {
     display: none;
+  }
+  #xgen .brandline {
+    font-size: 17px;
+  }
+  #xgen .acts {
+    gap: 6px;
+  }
+  #xgen .pill {
+    padding: 0 10px;
+  }
+  #xgen .fact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #xgen .foot .again {
+    width: 100%;
   }
 }
 @media (prefers-reduced-motion: reduce) {
