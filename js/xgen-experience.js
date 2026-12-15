@@ -10,7 +10,7 @@
     'XF-01': { t: 'Xris is a senior product and UX leader with 15+ years building large-scale, award-winning experiences across media and technology.', src: ['Homepage', './'] },
     'XF-02': { t: 'Emmy Award for Outstanding Interactive Experience, 2024 Olympics.', org: 'NBCUniversal', period: '2024', src: ['Homepage', './'] },
     'XF-03': { t: 'Webby Award for Best UX, AWS Unified Navigation.', org: 'Amazon Web Services', src: ['Homepage', './'] },
-    'XF-04': { t: 'Senior Product UX Manager, Creative Products, Content Distribution at NBCUniversal in New York.', org: 'NBCUniversal', period: 'Jan 2023 – present', src: ['About', './about/'] },
+    'XF-04': { t: 'Senior Product UX Manager, Creative Products, Content Distribution at NBCUniversal in New York.', org: 'NBCUniversal', period: 'Jan 2023 – Dec 2025', src: ['About', './about/'] },
     'XF-05': { t: 'Directed product strategy and UX for artwork pipelines and metadata infrastructure powering content discovery across streaming, VOD, broadcast, and FAST.', org: 'NBCUniversal', src: ['About', './about/'] },
     'XF-06': { t: 'Integrated AI-driven tools and generative design workflows (Figma AI, ChatGPT, MidJourney) to accelerate ideation and prototyping across content platforms.', org: 'NBCUniversal', src: ['About', './about/'] },
     'XF-07': { t: 'Designed a unified, metadata-driven Paris 2024 Olympics experience for Comcast Xfinity, Verizon Fios, Dish Network, and Sling, bringing live, replay, and highlights together.', org: 'NBCUniversal', period: '2024', src: ['Paris 2024 case study', './portfolio/nbc/paris_app/index.html'] },
@@ -20,26 +20,27 @@
     'XF-11': { t: 'At AWS, introduced and operationalized UX practices in engineering-led teams building tools for deeply technical users at enterprise scale.', org: 'Amazon Web Services', src: ['AWS overview', './portfolio/aws/index.html'] },
     'XF-12': { t: 'Lead User Experience Engineer at Cogstate; increased product adoption by 35% through data-driven UX improvements.', org: 'Cogstate', period: 'Mar 2015 – Oct 2021', src: ['About', './about/'] },
     'XF-13': { t: 'Redesigned Cogstate’s International Shopping List Test, used in clinical trials, to reduce data errors and simplify administration for raters.', org: 'Cogstate', src: ['ISLT case study', './portfolio/cogstate/islt/index.html'] },
-    'XF-14': { t: 'Teaches product management and UX: Instructor at Product School since 2019 and Lead Instructor, UX Design at BrainStation since 2025.', src: ['About', './about/'] },
+    'XF-14': { t: 'Taught product management and UX: Instructor at Product School (2018 – 2021) and Lead Instructor, UX Design at BrainStation (2025 – 2026).', src: ['About', './about/'] },
     'XF-15': { t: 'Earlier roles: Director, Internet Applications at CBS Interactive and at Viacom Interactive Services / MTV Networks; Senior Interactive Designer at IBM.', period: '1995 – 2003', src: ['About', './about/'] },
     'XF-16': { t: 'MA in Media Studies from Parsons / The New School and a BFA in Digital Design from the School of the Art Institute of Chicago.', src: ['About', './about/'] },
     'XF-17': { t: 'Across a career: 8 international companies, 33 responsive apps shipped, 16 SaaS platforms designed.', src: ['Homepage', './'] },
-    'XF-18': { t: 'Builds scalable design systems, including Olympic-themed adaptive components for Paris 2024 and the 2026 Milan Olympics design system.', org: 'NBCUniversal', src: ['Portfolio', './portfolio/'] }
+    'XF-18': { t: 'Builds scalable design systems, including Olympic-themed adaptive components for Paris 2024 and the 2026 Milan Olympics design system.', org: 'NBCUniversal', src: ['Portfolio', './portfolio/'] },
+    'XF-19': { t: 'Director, UI/UX & Workflow at Pfizer’s Commercial AI Accelerator in New York, leading design strategy across a portfolio of AI-enabled products.', org: 'Pfizer', period: 'Jan 2026 – present', src: ['About', './about/'] }
   };
 
   var SECTIONS = [
     { id: 'about', k: 'About Xris', t: 'Designing Systems, Not Just Screens', tags: ['Design Leadership', 'Systems Thinking'],
-      ev: ['XF-01', 'XF-02', 'XF-03', 'XF-17'],
+      ev: ['XF-19', 'XF-01', 'XF-02', 'XF-03', 'XF-17'],
       link: ['More about Xris', './about/'],
-      p: 'Xris has spent more than fifteen years on large-scale, award-winning experiences across media and technology, with an Emmy for the 2024 Olympics and a Webby for AWS navigation along the way.',
+      p: 'Xris has spent more than fifteen years on large-scale, award-winning experiences across media and technology, with an Emmy for the 2024 Olympics and a Webby for AWS navigation along the way. Today Xris leads UI/UX and workflow design at Pfizer’s Commercial AI Accelerator.',
       m: ['The thread through that work is translating complex systems into simple, powerful workflows: partnering closely with engineering, data and business leads so the structure behind a product is as considered as its screens.',
           'That has added up to work at 8 international companies, 33 responsive apps shipped and 16 SaaS platforms designed.'] },
     { id: 'nbcu', k: 'Recent leadership', t: 'Making Content Findable at Broadcast Scale', tags: ['Design Leadership', 'Enterprise UX'],
       ev: ['XF-04', 'XF-05', 'XF-06', 'XF-07'],
       link: ['See the NBCUniversal work', './portfolio/nbc/index.html'],
-      p: 'At NBCUniversal, Xris leads UX for Creative Products in Content Distribution, directing product strategy for the artwork pipelines and metadata infrastructure behind discovery across streaming, VOD, broadcast and FAST.',
-      m: ['That remit includes the Paris 2024 Olympics experience shipped across Comcast Xfinity, Verizon Fios, Dish Network and Sling: one Olympics, many partner systems, one consistent and real-time UI.',
-          'Xris has also brought AI-driven tools and generative design workflows into the team’s practice to speed up ideation and prototyping across content platforms.'] },
+      p: 'At NBCUniversal, Xris led UX for Creative Products in Content Distribution, directing product strategy for the artwork pipelines and metadata infrastructure behind discovery across streaming, VOD, broadcast and FAST.',
+      m: ['That remit included the Paris 2024 Olympics experience shipped across Comcast Xfinity, Verizon Fios, Dish Network and Sling: one Olympics, many partner systems, one consistent and real-time UI.',
+          'Xris also brought AI-driven tools and generative design workflows into the team’s practice to speed up ideation and prototyping across content platforms.'] },
     { id: 'aws', k: 'Systems thinking', t: 'Organizing the Console Around How People Work', tags: ['Systems Thinking', 'Enterprise UX'],
       ev: ['XF-10', 'XF-11', 'XF-03', 'XF-18'],
       link: ['See the AWS Utility Centers work', './portfolio/aws/uc/index.html'],
@@ -52,7 +53,7 @@
       stats: true,
       p: 'Across roles, Xris has tied design decisions to outcomes, from adoption in clinical software to tune-ins for the Olympics.',
       m: ['At Cogstate, data-driven UX improvements increased product adoption by 35%, and a redesign of a core cognitive test targeted the interface problems behind data errors in clinical trials.',
-          'That practice now feeds teaching: Xris instructs product management and UX at Product School and BrainStation, building on a career that runs from IBM, Viacom/MTV and CBS Interactive through an MA from Parsons.'] }
+          'That practice has carried into teaching: Xris taught product management and UX at Product School and BrainStation, building on a career that runs from IBM, Viacom/MTV and CBS Interactive through an MA from Parsons.'] }
   ];
   var PROOF = { k: 'Proof in practice', t: 'Selected Work', ev: ['XF-07', 'XF-08', 'XF-10', 'XF-13'],
     p: 'Three projects that show the range: a live-sports streaming platform, a cloud console, and clinical-trial software.',
