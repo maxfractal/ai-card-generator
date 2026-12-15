@@ -1,0 +1,367 @@
+@charset "UTF-8";
+/* Case study page — Signal style (shares tokens with css/signal.css).
+   Reusable for single-column case studies: portfolio/cogstate/lila/ is the first user. */
+body {
+  padding: 0;
+  line-height: 1.6;
+}
+
+/* top bar */
+.cs-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 14px clamp(16px, 3.5vw, 44px);
+  border-bottom: 2px solid var(--ink);
+}
+
+.cs-bar nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cs-bar nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  font: 700 12px/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cs-bar nav a:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.cs-micro {
+  font: 700 11px/1.4 var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* hero: cyan field, giant condensed title */
+.cs-hero {
+  background: var(--cyan);
+  color: var(--bg);
+  padding: 28px clamp(16px, 3.5vw, 44px) 26px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 16px 40px;
+  overflow: hidden;
+}
+
+.cs-eyebrow {
+  grid-column: 1/-1;
+  justify-self: start;
+  background: var(--bg);
+  color: var(--cyan);
+  font: 700 12px/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 8px 10px;
+}
+
+.cs-hero h1 {
+  margin: 0;
+  font-weight: 900;
+  font-stretch: 62%;
+  font-size: clamp(120px, 22vw, 330px);
+  line-height: 0.78;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--bg);
+}
+
+.cs-hero .subtitle {
+  margin: 0;
+  max-width: 46ch;
+  color: var(--bg);
+  font-size: clamp(17px, 1.5vw, 21px);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.cs-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+.cs-tags span {
+  padding: 6px 10px;
+  border: 2px solid var(--bg);
+  color: var(--bg);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.cs-hazard {
+  height: 22px;
+  background: repeating-linear-gradient(-45deg, var(--bg) 0 10px, var(--cyan) 10px 20px);
+}
+
+.cs-shell {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: clamp(28px, 4vw, 48px) clamp(16px, 3.5vw, 44px) 56px;
+}
+
+/* objective / problem */
+.cs-brief {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 64px;
+}
+
+.cs-brief > div {
+  background: var(--panel);
+  border: 2px solid var(--line);
+  padding: clamp(18px, 2.4vw, 28px);
+}
+
+.cs-brief > .cs-problem {
+  border-color: var(--mag);
+}
+
+.cs-meta {
+  margin: 20px 0 0;
+  border-top: 2px solid var(--ink);
+}
+
+.cs-meta div {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cs-meta dt {
+  font: 700 11px/1.9 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.cs-meta dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.cs-shell .cs-question {
+  margin: 0 0 16px;
+  font-weight: 900;
+  font-stretch: 80%;
+  font-size: clamp(22px, 2.1vw, 28px);
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* sections */
+.cs-sec {
+  margin: 0 0 72px;
+}
+
+.cs-sec > header {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 12px clamp(24px, 5vw, 72px);
+  align-items: end;
+  padding-bottom: 18px;
+  margin-bottom: 24px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.section-label {
+  font: 700 11px/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 12px;
+}
+
+.section-label::before {
+  content: "// ";
+}
+
+.cs-shell h2 {
+  font-weight: 900;
+  font-stretch: 72%;
+  font-size: clamp(34px, 4vw, 56px);
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  margin: 0;
+  color: var(--ink);
+}
+
+.cs-brief h2 {
+  font-size: clamp(30px, 3vw, 42px);
+  margin-bottom: 14px;
+}
+
+.cs-shell h3 {
+  font-weight: 900;
+  font-stretch: 80%;
+  font-size: clamp(20px, 1.8vw, 24px);
+  line-height: 1.05;
+  text-transform: uppercase;
+  margin: 40px 0 10px;
+  color: var(--ink);
+}
+
+.cs-shell p {
+  margin: 0 0 12px;
+  max-width: 68ch;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.cs-sec > header p {
+  margin: 0;
+  font-size: clamp(16px, 1.3vw, 18px);
+}
+
+.cs-shell ul {
+  max-width: 68ch;
+  padding-left: 1.1rem;
+  margin: 6px 0 14px;
+}
+
+.cs-shell li {
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.cs-shell li + li {
+  margin-top: 8px;
+}
+
+.cs-shell li::marker {
+  color: var(--cyan);
+}
+
+.cs-shell strong {
+  font-weight: 800;
+}
+
+/* figures: design files were drawn on white, so they sit on a light mat */
+.cs-fig {
+  margin: 24px 0 0;
+}
+
+.cs-fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  border: 2px solid var(--line);
+}
+
+.cs-fig figcaption, .cs-row + figcaption {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.cs-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 8px;
+  align-items: start;
+}
+
+.cs-row .cs-fig {
+  margin-top: 0;
+}
+
+/* phone screens: three across, capped so they read as devices */
+.cs-screens {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 900px;
+}
+
+.cs-screens img {
+  border-color: var(--ink);
+}
+
+.cs-sec .cs-row {
+  margin-top: 24px;
+}
+
+/* reflection: magenta field to close */
+.cs-close {
+  background: var(--mag);
+  color: var(--bg);
+  padding: clamp(22px, 3.4vw, 40px);
+  margin: 0;
+}
+
+.cs-close .section-label {
+  color: var(--bg);
+}
+
+.cs-close h2, .cs-close p {
+  color: var(--bg);
+}
+
+.cs-close h2 {
+  margin-bottom: 18px;
+}
+
+.cs-close p {
+  font-size: clamp(17px, 1.4vw, 20px);
+  max-width: 62ch;
+  margin: 0;
+}
+
+.cs-end {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 48px;
+  padding-top: 14px;
+  border-top: 2px solid var(--ink);
+  font: 700 11px/1.4 var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.cs-end span:last-child {
+  color: var(--cyan);
+}
+
+@media (max-width: 900px) {
+  .cs-hero, .cs-brief, .cs-sec > header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .cs-screens {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .cs-meta div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}
