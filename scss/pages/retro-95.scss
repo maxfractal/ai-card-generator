@@ -1,0 +1,214 @@
+// retro/95: a mid-90s beveled grey desktop with a taskbar and Start menu.
+@use "../retro/base";
+
+$face: #c0c0c0;
+$light: #dfdfdf;
+$shadow: #808080;
+$navy: #000080;
+
+@mixin raised { box-shadow: inset -1px -1px #000, inset 1px 1px #fff, inset -2px -2px $shadow, inset 2px 2px $light; }
+@mixin pressed { box-shadow: inset -1px -1px #fff, inset 1px 1px #000, inset -2px -2px $light, inset 2px 2px $shadow; }
+@mixin frame { box-shadow: inset -1px -1px #000, inset 1px 1px $light, inset -2px -2px $shadow, inset 2px 2px #fff; }
+@mixin sunken { box-shadow: inset -1px -1px #fff, inset 1px 1px $shadow, inset -2px -2px $light, inset 2px 2px #000; }
+@mixin shallow { box-shadow: inset -1px -1px #fff, inset 1px 1px $shadow; }
+
+:root {
+  --desk: #008080;
+  --ui: 12px/1.25 Tahoma, Verdana, "Segoe UI", sans-serif;
+  --cell-w: 86px;
+  --cell-h: 74px;
+  --desk-inset: 0 0 28px 0;
+  --max-bottom: 28px;
+}
+
+body { -webkit-font-smoothing: none; }
+
+img { image-rendering: pixelated; }
+
+// Desktop icons
+.icon {
+  color: #fff;
+  img { width: 32px; height: 32px; }
+  &.sel img { filter: brightness(.55) sepia(1) hue-rotate(185deg) saturate(6); }
+  &.sel .lbl { background: $navy; }
+  &:focus { outline: none; }
+  &:focus-visible .lbl { outline: 1px dotted #fff; outline-offset: -1px; }
+}
+
+// Windows
+.win {
+  background: $face;
+  padding: 3px;
+  @include frame;
+}
+.tb {
+  height: 18px;
+  gap: 3px;
+  padding: 0 2px 0 3px;
+  background: $shadow;
+  color: $light;
+  font-weight: 700;
+  .active & { background: $navy; color: #fff; }
+}
+.tb-sys img { width: 16px; height: 16px; }
+.tb-b {
+  width: 16px;
+  height: 14px;
+  background-color: $face;
+  @include raised;
+  &:active { @include pressed; }
+}
+.tb-min { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='8'><rect x='1' y='6' width='6' height='2'/></svg>"); }
+.tb-max { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='9' height='9'><path fill-rule='evenodd' d='M0 0h9v9H0zM1 2v6h7V2z'/></svg>"); }
+.max .tb-max { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='9' height='9'><path fill-rule='evenodd' d='M2 0h7v6H7v3H0V3h2zM3 2v1h4v3h1V2zM1 5v3h5V5z'/></svg>"); }
+.tb-close {
+  margin-left: 2px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='7' shape-rendering='crispEdges'><path d='M0 0h2v1h1v1h2V1h1V0h2v1H7v1H6v1H5v1h1v1h1v1h1v1H6V6H5V5H3v1H2v1H0V6h1V5h1V4h1V3H2V2H1V1H0z'/></svg>");
+}
+
+.mb {
+  padding: 2px 0 1px;
+  a {
+    padding: 1px 7px;
+    &:hover, &:focus-visible { background: $navy; color: #fff; outline: none; }
+  }
+}
+.wb {
+  padding: 2px;
+  @include sunken;
+  background: #fff;
+}
+.sb {
+  margin-top: 2px;
+  height: 20px;
+}
+.sb-t {
+  padding: 2px 4px;
+  @include shallow;
+}
+.wg {
+  align-self: flex-end;
+  background:
+    linear-gradient(135deg, transparent 45%, $shadow 45% 55%, transparent 55%) 0 0 / 5px 5px;
+}
+
+.note {
+  font: 13px/1.45 "Courier New", Courier, monospace;
+  a { color: $navy; }
+}
+
+// Taskbar
+.taskbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 28px;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 2px 0;
+  background: $face;
+  box-shadow: inset 0 1px $light, inset 0 2px #fff;
+}
+.start {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 6px 0 4px;
+  background: $face;
+  border: 0;
+  @include raised;
+  img { width: 16px; height: 16px; }
+  &[aria-expanded="true"] { @include pressed; }
+  &:focus-visible b { outline: 1px dotted #000; }
+  &:focus { outline: none; }
+}
+.tasks {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 3px;
+}
+.task {
+  flex: 0 1 160px;
+  height: 22px;
+  padding: 0 6px;
+  background: $face;
+  border: 0;
+  text-align: left;
+  @include raised;
+  &[aria-pressed="true"] {
+    @include pressed;
+    font-weight: 700;
+    background: repeating-conic-gradient(#fff 0 25%, $face 0 50%) 0 0 / 2px 2px;
+  }
+  &:focus { outline: none; }
+  &:focus-visible span { outline: 1px dotted #000; }
+}
+.tray {
+  flex: none;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  @include shallow;
+}
+
+// Start menu
+.startmenu {
+  position: fixed;
+  left: 2px;
+  bottom: 26px;
+  z-index: 9500;
+  display: flex;
+  padding: 3px;
+  background: $face;
+  @include frame;
+}
+.sm-side {
+  width: 24px;
+  padding: 6px 0;
+  background: $shadow;
+  color: $face;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font: 700 20px/24px Tahoma, Verdana, sans-serif;
+  letter-spacing: -.5px;
+  b { color: #fff; font-weight: 900; }
+}
+.sm-main { display: flex; flex-direction: column; min-width: 190px; }
+.sm-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  button, a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 3px 24px 3px 6px;
+    background: none;
+    border: 0;
+    color: #000;
+    text-align: left;
+    text-decoration: none;
+    cursor: default;
+    &:hover, &:focus { background: $navy; color: #fff; outline: none; }
+  }
+  img { width: 32px; height: 32px; flex: none; }
+  &.sm-sys img { width: 16px; height: 16px; margin: 0 8px; }
+}
+.sm-main hr {
+  margin: 2px 2px;
+  border: 0;
+  border-top: 1px solid $shadow;
+  border-bottom: 1px solid #fff;
+}
+
+@media (max-height: 560px) {
+  .sm-list:not(.sm-sys) img { width: 16px; height: 16px; margin: 0 8px; }
+}

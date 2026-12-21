@@ -264,13 +264,24 @@ section[aria-labelledby=software] .pill {
 .stack {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 1rem;
+}
+
+.stack.first > *:first-child {
+  margin-top: 0;
+  border-radius: 0 2rem 0 0;
+}
+
+.stack.last > *:last-child {
+  margin-bottom: 0;
+  border-radius: 0 0 2rem 0;
 }
 
 .stack-lg {
   display: flex;
   flex-direction: column;
   gap: 18px;
+  border-radius: 0 2rem 0 0;
 }
 
 .role-head {

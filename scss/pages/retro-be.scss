@@ -1,0 +1,218 @@
+// retro/be: a late-90s media-OS desktop with yellow window tabs and a corner Deskbar.
+@use "../retro/base";
+
+$frame: #d8d8d8;
+$tab: #ffcb00;
+$line: #989898;
+$deskbar-w: 190px;
+
+:root {
+  --desk: #336698;
+  --ui: 12px/1.3 Helvetica, Arial, sans-serif;
+  --cell-w: 96px;
+  --cell-h: 92px;
+  --icons-pad: 14px;
+  --max-right: #{$deskbar-w + 2px};
+}
+
+// Desktop icons
+.icon {
+  color: #fff;
+  img { width: 48px; height: 48px; filter: drop-shadow(2px 3px 2px rgba(0, 0, 0, .35)); }
+  .lbl { padding: 0 4px; }
+  &.sel img { filter: brightness(.6) drop-shadow(2px 3px 2px rgba(0, 0, 0, .35)); }
+  &.sel .lbl { background: #fff; color: #000; }
+  &:focus { outline: none; }
+  &:focus-visible .lbl { outline: 1px solid #fff; outline-offset: 1px; }
+}
+
+// Windows: a tab that only spans the title, sitting on a grey frame.
+.tb {
+  align-self: flex-start;
+  max-width: 80%;
+  height: 24px;
+  gap: 8px;
+  padding: 0 6px;
+  background: #e8e8e8;
+  border: 1px solid #000;
+  border-bottom: 0;
+  box-shadow: inset 1px 1px #fff, inset -1px 0 #b0b0b0;
+  font-weight: 700;
+  .active & {
+    background: $tab;
+    box-shadow: inset 1px 1px #fff3b0, inset -1px 0 #c79c00;
+  }
+}
+.tb-t { flex: 0 1 auto; }
+.tb-sys, .tb-min { display: none; }
+.tb-b {
+  width: 14px;
+  height: 14px;
+  border: 1px solid #000;
+  background: linear-gradient(135deg, #fff, #ffe680 45%, #c79c00);
+  .win:not(.active) & { background: linear-gradient(135deg, #fff, #d0d0d0); }
+}
+.tb-close { order: -1; }
+.tb-max {
+  margin-left: 6px;
+  background:
+    linear-gradient(#000, #000) 3px 3px / 9px 1px no-repeat,
+    linear-gradient(#000, #000) 3px 3px / 1px 9px no-repeat,
+    linear-gradient(135deg, #fff, #ffe680 45%, #c79c00);
+  .win:not(.active) & {
+    background:
+      linear-gradient(#000, #000) 3px 3px / 9px 1px no-repeat,
+      linear-gradient(#000, #000) 3px 3px / 1px 9px no-repeat,
+      linear-gradient(135deg, #fff, #d0d0d0);
+  }
+}
+
+.wf {
+  padding: 4px;
+  background: $frame;
+  border: 1px solid #000;
+  box-shadow: inset 1px 1px #fff, inset -1px -1px $line, 3px 3px 0 rgba(0, 0, 0, .25);
+}
+.mb {
+  margin: -4px -4px 4px;
+  padding: 2px 4px;
+  background: #e6e6e6;
+  border-bottom: 1px solid $line;
+  a {
+    padding: 2px 8px;
+    &:hover, &:focus-visible { background: #b4b4b4; outline: none; }
+  }
+}
+.wb { border: 1px solid $line; }
+.sb {
+  height: 14px;
+  margin-top: 3px;
+  font-size: 10px;
+  color: #444;
+}
+.wg {
+  width: 14px;
+  height: 14px;
+  border: 1px solid $line;
+  background:
+    linear-gradient(135deg, transparent 48%, #777 48% 58%, transparent 58%) 0 0 / 5px 5px,
+    #e8e8e8;
+}
+
+.note {
+  font: 13px/1.5 Helvetica, Arial, sans-serif;
+  a { color: #00527f; }
+}
+
+// Deskbar
+.deskbar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: $deskbar-w;
+  z-index: 9000;
+  display: flex;
+  flex-direction: column;
+  background: #dcdcdc;
+  border: 1px solid #000;
+  border-top: 0;
+  border-right: 0;
+  box-shadow: inset 1px 1px #fff, inset -1px -1px $line, -2px 2px 0 rgba(0, 0, 0, .2);
+}
+.db-menu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 10px;
+  background: linear-gradient(#f2f2f2, #d6d6d6);
+  border: 0;
+  border-bottom: 1px solid $line;
+  cursor: default;
+  img { width: 32px; height: 32px; }
+  &[aria-expanded="true"] { background: #b4b4b4; }
+  &:focus { outline: none; }
+  &:focus-visible { outline: 1px solid #000; outline-offset: -4px; }
+}
+.db-logo {
+  font: italic 900 24px/1 Helvetica, Arial, sans-serif;
+  letter-spacing: -1px;
+  color: #c2185b;
+  b { color: #00729e; font-weight: 900; }
+}
+.db-tray {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  height: 22px;
+  margin: 4px;
+  padding: 0 6px;
+  background: #e8e8e8;
+  border: 1px solid;
+  border-color: $line #fff #fff $line;
+  img { width: 16px; height: 16px; margin-right: auto; }
+}
+.db-tasks { display: flex; flex-direction: column; }
+.db-tasks .task {
+  width: 100%;
+  height: 26px;
+  padding: 0 8px;
+  gap: 6px;
+  background: none;
+  border: 0;
+  border-top: 1px solid #c4c4c4;
+  text-align: left;
+  &[aria-pressed="true"] { background: #b8b8b8; font-weight: 700; }
+  &:hover { background: #c8c8c8; }
+  &:focus { outline: none; }
+  &:focus-visible { outline: 1px solid #000; outline-offset: -3px; }
+}
+
+.bemenu {
+  position: fixed;
+  top: 45px;
+  right: 0;
+  z-index: 9500;
+  width: 230px;
+  padding: 3px 0;
+  background: #e6e6e6;
+  border: 1px solid #000;
+  box-shadow: inset 1px 1px #fff, 3px 3px 0 rgba(0, 0, 0, .3);
+  ul { list-style: none; margin: 0; padding: 0; }
+  button, a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 4px 10px;
+    border: 0;
+    background: none;
+    color: #000;
+    text-align: left;
+    text-decoration: none;
+    cursor: default;
+    &:hover, &:focus { background: #b4b4b4; outline: none; }
+  }
+  img { width: 16px; height: 16px; flex: none; }
+  hr { margin: 3px 0; border: 0; border-top: 1px solid $line; border-bottom: 1px solid #fff; }
+}
+
+@media (max-width: 720px) {
+  :root { --max-right: 0; --max-top: 38px; --desk-inset: 38px 0 0 0; --cell-w: 84px; }
+  .deskbar {
+    left: 0;
+    width: auto;
+    height: 38px;
+    flex-direction: row;
+    align-items: center;
+    border-left: 0;
+  }
+  .db-menu { height: 37px; border-bottom: 0; border-right: 1px solid $line; img { width: 24px; height: 24px; } }
+  .db-logo { font-size: 18px; }
+  .db-tasks { flex: 1; min-width: 0; flex-direction: row; overflow-x: auto; }
+  .db-tasks .task { width: auto; max-width: 150px; border-top: 0; border-right: 1px solid #c4c4c4; }
+  .db-tray { order: 3; flex: none; img { display: none; } }
+  .bemenu { top: 38px; left: 0; right: auto; }
+}

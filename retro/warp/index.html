@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XR/2 | xris.net</title>
+  <meta name="description" content="xris.net as a mid-90s workplace shell. Open the portfolio, case studies and blog from desktop objects and the LaunchPad.">
+  <link rel="stylesheet" href="../../css/pages/retro-warp.css?v=20261220">
+</head>
+<body data-os="warp" data-root="../../">
+  <main class="desk" data-windows>
+    <h1 class="sr-only">xris.net, XR/2 desktop</h1>
+    <ul class="icons" data-desktop aria-label="Desktop"></ul>
+  </main>
+
+  <nav class="launchpad" aria-label="LaunchPad">
+    <div class="lp-grip" aria-hidden="true"></div>
+
+    <div class="lp-slot">
+      <span class="lp-spacer" aria-hidden="true"></span>
+      <button type="button" class="lp-btn" data-pop="dr-windows" aria-expanded="false" title="Window list">
+        <img data-icon="windows" data-size="32" alt=""><span>Windows</span>
+      </button>
+      <div class="drawer pop" id="dr-windows" hidden>
+        <p class="dr-h">Window list</p>
+        <div data-tasks data-empty="No windows open."></div>
+      </div>
+    </div>
+
+    <div class="lp-slot">
+      <button type="button" class="lp-drawer" data-pop="dr-desk" aria-expanded="false" aria-label="Other desktops"></button>
+      <button type="button" class="lp-btn" data-app="home" title="xris.net home page">
+        <img data-icon="computer" data-size="32" alt=""><span>xris.net</span>
+      </button>
+      <div class="drawer pop" id="dr-desk" hidden>
+        <ul>
+          <li><a href="../95/"><img data-icon="windows" data-size="32" alt="">Xris 95 desktop</a></li>
+          <li><a href="../be/"><img data-icon="windows" data-size="32" alt="">XeOS desktop</a></li>
+          <li><a href="../../"><img data-icon="computer" data-size="32" alt="">Current xris.net</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="lp-slot">
+      <button type="button" class="lp-drawer" data-pop="dr-work" aria-expanded="false" aria-label="Case studies"></button>
+      <button type="button" class="lp-btn" data-app="portfolio" title="Portfolio">
+        <img data-icon="folder" data-size="32" alt=""><span>Portfolio</span>
+      </button>
+      <div class="drawer pop" id="dr-work" hidden>
+        <ul data-applist="nbc,px,aws,lila" data-size="32"></ul>
+      </div>
+    </div>
+
+    <div class="lp-slot">
+      <span class="lp-spacer" aria-hidden="true"></span>
+      <button type="button" class="lp-btn" data-app="about" title="About Xris">
+        <img data-icon="badge" data-size="32" alt=""><span>About</span>
+      </button>
+    </div>
+
+    <div class="lp-slot">
+      <span class="lp-spacer" aria-hidden="true"></span>
+      <button type="button" class="lp-btn" data-app="reel" title="xris.net showreel">
+        <img data-icon="video" data-size="32" alt=""><span>Showreel</span>
+      </button>
+    </div>
+
+    <div class="lp-slot">
+      <span class="lp-spacer" aria-hidden="true"></span>
+      <button type="button" class="lp-btn" data-app="blog" title="21cGeek blog">
+        <img data-icon="notepad" data-size="32" alt=""><span>Blog</span>
+      </button>
+    </div>
+
+    <div class="lp-slot">
+      <span class="lp-spacer" aria-hidden="true"></span>
+      <button type="button" class="lp-btn" data-app="mail" title="Mail Xris">
+        <img data-icon="envelope" data-size="32" alt=""><span>Mail</span>
+      </button>
+    </div>
+
+    <div class="lp-slot">
+      <span class="lp-spacer" aria-hidden="true"></span>
+      <a class="lp-btn" href="../../" title="Shut down and go back to xris.net">
+        <img data-icon="power" data-size="32" alt=""><span>Shut down</span>
+      </a>
+    </div>
+  </nav>
+
+  <script src="../../js/retro-os.js?v=20261220b"></script>
+</body>
+</html>
