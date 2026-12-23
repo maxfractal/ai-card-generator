@@ -266,6 +266,21 @@
     }
   }
 
+  function trackExperience(eventName, params) {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', eventName, params);
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    var chip = e.target.closest('#generate .xgen-chip[data-topic]');
+    if (!chip) return;
+    trackExperience('experience_topic_change', {
+      topic: chip.getAttribute('data-topic'),
+      action: chip.getAttribute('aria-pressed') === 'true' ? 'selected' : 'deselected'
+    });
+  });
+
   document.addEventListener('click', function (e) {
     var go = e.target.closest('[data-xgen-go]');
     if (!go) return;
@@ -275,6 +290,12 @@
     var monos = [].map.call(picked, function (b) { var m = b.querySelector('b'); return m ? m.textContent.trim() : ''; }).filter(Boolean);
     var topics = [].map.call(picked, function (b) { return b.getAttribute('data-topic') || b.textContent.trim(); });
     var mode = sec.querySelector('.xgen-mode[aria-pressed=true]');
-    open(topics, mode && mode.getAttribute('data-mode') === 'cases' ? 'cases' : 'summary', monos);
+    var outputMode = mode && mode.getAttribute('data-mode') === 'cases' ? 'cases' : 'summary';
+    trackExperience('generate_experience', {
+      topics: topics.join(', ') || 'none',
+      topic_count: topics.length,
+      output_mode: outputMode
+    });
+    open(topics, outputMode, monos);
   });
 })();

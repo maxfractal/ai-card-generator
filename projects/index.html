@@ -18,6 +18,38 @@
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/signal.css?v=20261213">
     <link rel="stylesheet" href="../css/pages/xrislab.css?v=20261213">
+    <style>
+        figure {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }   
+    img {
+        width: 100%;
+        height: auto;
+    }   
+    .graphic {
+        width: 100%;
+        height: auto;
+    }
+    .px-end {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 48px;
+  padding-top: 14px;
+  border-top: 2px solid var(--ink);
+  font: 700 11px/1.4 var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.px-end span:last-child {
+  color: var(--cyan);
+}
+    </style>
 </head>
 <body>
       <div class="pf-bar">
@@ -37,7 +69,24 @@
 
 
 
-<h1>Xrislab</h1>    
+<h1>Xrislab</h1>
+<figure>
+  <img src="../portfolio/nbc/off_design_system/2025-11-22 (1).png" alt="1">
+  <figcaption>Image 1</figcaption>
+</figure> 
+<figure>
+  <img src="../portfolio/nbc/off_design_system/2025-11-22 (2).png" alt="2">
+  <figcaption>Image 2</figcaption>
+</figure>   
+<figure>
+<img src="../portfolio/nbc/px_system/assets/img/Hub-ContentTypes.png" alt="Content Types" style="width: 100%; margin-top: 1rem;">
+<figure>
+<img src="../portfolio/aws/uc/assets/images/UC1.00_01_32_04.Still006.png" alt="">
+</figure>
 
+<!-- footer -->
+ <div class="px-end">
+    <span>© Christopher Parsell</span>
+ </div>
 </body>
 </html>
