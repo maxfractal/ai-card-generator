@@ -160,6 +160,19 @@ main li:hover a, main li:hover .pn {
   line-height: 1;
 }
 
+// Locked card (password protection coming): the arrow turns into a padlock on hover or focus.
+.pa-lock {
+  display: none;
+  width: 28px;
+  height: 28px;
+}
+.pa-key { fill: var(--panel); }
+main li.is-locked:hover .pa-key { fill: var(--cyan); }
+main li.is-locked:hover .pa-arrow,
+main li.is-locked:focus-within .pa-arrow { display: none; }
+main li.is-locked:hover .pa-lock,
+main li.is-locked:focus-within .pa-lock { display: block; }
+
 main li.card2 {
   align-items: flex-end;
   padding: 16px;
