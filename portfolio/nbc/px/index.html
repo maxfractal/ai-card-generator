@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1GG11TKL4C"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-1GG11TKL4C');
+  </script>
   <meta charset="UTF-8" />
   <title>Platform Experience Guidelines – Case Study | Chris Parsell</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -15,7 +24,7 @@
   <link rel="stylesheet" href="../../../css/pages/nbc-px.css?v=20261213">
  
 </head>
-<body>
+<body data-case-study="px_guidelines">
   <div class="nb-bar">
     <nav aria-label="Breadcrumb">
       <a href="../index.html"><span aria-hidden="true">←</span> NBCUniversal</a>
@@ -25,7 +34,7 @@
     <span class="nb-micro">XRIS.NET™ // P-01 · CS-03 PX GUIDELINES</span>
   </div>
 
-  <header class="px-hero">
+  <header class="px-hero" data-track-section="hero">
     <div class="px-hero-text">
       <span class="px-eyebrow">Platform Experience · Case Study</span>
       <h1>Platform Experience Guidelines</h1>
@@ -42,7 +51,7 @@
   <div class="px-hazard" aria-hidden="true"></div>
 
   <div class="cs-shell">
-    <div class="px-intro">
+    <div class="px-intro" data-track-section="intro">
       <div class="meta-grid">
         <div>
           <div class="meta-label">Role</div>
@@ -89,7 +98,7 @@
 
     <main>
       <article>
-        <section>
+        <section data-track-section="overview">
           <div class="section-label">01 · Overview</div>
           <h2>Designing a source of truth for partner experiences</h2>
           <p>
@@ -108,7 +117,7 @@
           </p>
         </section>
 
-        <section>
+        <section data-track-section="challenge">
           <div class="section-label">02 · The challenge</div>
           <h2>One brand, many platforms, endless ways to diverge</h2>
           <p>
@@ -138,7 +147,7 @@
           </div>
         </section>
 
-        <section>
+        <section data-track-section="my_role">
           <div class="section-label">03 · My role</div>
           <h2>Authoring the Platform Experience Guidelines</h2>
 
@@ -180,7 +189,7 @@
           </div>
         </section>
 
-        <section>
+        <section data-track-section="designing_the_system">
           <div class="section-label">04 · Designing the system</div>
           <h2>From broadcast complexity to partner-friendly patterns</h2>
 
@@ -217,7 +226,7 @@
           </div>
         </section>
 
-        <section>
+        <section data-track-section="curation_discovery">
           <div class="section-label">05 · Enhanced curation & discovery</div>
           <h2>Using curated feeds to tell the Olympic story</h2>
           <p>
@@ -244,7 +253,7 @@
           </div>
         </section>
 
-        <section>
+        <section data-track-section="ui_accessibility">
           <div class="section-label">06 · UI elements & accessibility</div>
           <h2>Design details that scale across destinations</h2>
 
@@ -270,7 +279,7 @@
           </div>
         </section>
 
-        <section>
+        <section data-track-section="partner_workflow">
           <div class="section-label">07 · Partner workflow</div>
           <h2>From first mock to IOC-ready destination</h2>
           <p>
@@ -295,7 +304,7 @@
           </div>
         </section>
 
-        <section>
+        <section data-track-section="outcomes">
           <div class="section-label">08 · Outcomes</div>
           <h2>What the guidelines unlocked</h2>
 
@@ -328,7 +337,7 @@
           </div>
         </section>
 
-        <section>
+        <section data-track-section="reflection">
           <div class="section-label">09 · Reflection</div>
           <h2>What this taught me about platform experience design</h2>
           <p>
@@ -384,5 +393,6 @@
 
     <div class="px-end" aria-hidden="true"><span>© Christopher Parsell</span><span>XRIS.NET™ // END OF CS-03</span></div>
   </div>
+  <script src="../../../js/case-analytics.js?v=20261228"></script>
 </body>
 </html>

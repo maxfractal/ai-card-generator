@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1GG11TKL4C"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-1GG11TKL4C');
+  </script>
   <meta charset="UTF-8" />
   <title>NBCUniversal Olympic Content Experience – Case Study | Chris Parsell</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -16,7 +25,7 @@
   <link rel="stylesheet" href="../../../css/pages/nbc-px.css?v=20261228">
 </head>
 
-<body>
+<body data-case-study="olympic_content_experience">
   <div class="nb-bar">
     <nav aria-label="Breadcrumb">
       <a href="../index.html"><span aria-hidden="true">←</span> NBCUniversal</a>
@@ -26,7 +35,7 @@
     <span class="nb-micro">XRIS.NET™ // P-01 · CS-02 PLATFORM EXPERIENCE</span>
   </div>
 
-  <header class="px-hero">
+  <header class="px-hero" data-track-section="hero">
     <div class="px-hero-text">
       <span class="px-eyebrow">Content Design · Case Study</span>
       <h1>NBCUniversal Olympic Content Experience</h1>
@@ -43,7 +52,7 @@
   <div class="px-hazard" aria-hidden="true"></div>
 
   <div class="cs-shell">
-    <div class="px-intro">
+    <div class="px-intro" data-track-section="intro">
       <div class="meta-grid">
         <div>
           <div class="meta-label">Role</div>
@@ -81,7 +90,7 @@
 
     <main>
       <article>
-        <section>
+        <section data-track-section="overview">
           <div class="section-label">01 · Overview</div>
           <h2>Setting the stage</h2>
           <p>
@@ -100,7 +109,7 @@
           </p>
         </section>
 
-        <section>
+        <section data-track-section="challenge">
           <div class="section-label">02 · Challenge</div>
           <h2>The problem we needed to solve</h2>
           <p>
@@ -128,7 +137,7 @@
           </div>
         </section>
 
-        <section>
+        <section data-track-section="my_role">
           <div class="section-label">03 · My role</div>
           <h2>What I owned</h2>
 
@@ -181,7 +190,7 @@
           </div>
         </section>
 
-        <section>
+        <section data-track-section="approach">
           <div class="section-label">04 · Approach</div>
           <h2>How we designed the system</h2>
 
@@ -235,7 +244,7 @@
           </div>
         </section>
 
-        <section>
+        <section data-track-section="outcomes">
           <div class="section-label">05 · Outcomes</div>
           <h2>What changed for fans & partners</h2>
 
@@ -273,7 +282,7 @@
           </div>
         </section>
 
-        <section>
+        <section data-track-section="reflection">
           <div class="section-label">06 · Reflection</div>
           <h2>What this taught me about content design at scale</h2>
           <p>
@@ -326,5 +335,6 @@
 
     <div class="px-end" aria-hidden="true"><span>© Christopher Parsell</span><span>XRIS.NET™ // END OF CS-02</span></div>
   </div>
+  <script src="../../../js/case-analytics.js?v=20261228"></script>
 </body>
 </html>

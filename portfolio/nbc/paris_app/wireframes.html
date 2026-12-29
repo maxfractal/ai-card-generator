@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1GG11TKL4C"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-1GG11TKL4C');
+  </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>2024 Paris Olympics Wireframes</title>
@@ -11,8 +20,8 @@
 
 
 </head>
-<body>
-    <header class="hero">
+<body data-case-study="paris_2024_app_wireframes">
+    <header class="hero" data-track-section="hero">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="hero-content">
     <div class="eyebrow">Case Study — Product Design</div>
@@ -29,7 +38,7 @@
 </header>
 <!-- Objective -->
 <div class="wrap">
-    <section class="grid g-2">
+    <section class="grid g-2" data-track-section="objective_problem">
       <div class="panel">
         <h2>Design Objective</h2>
         <p>Our early prototyping work focused on defining the baseline experience for how millions of viewers would discover and follow Olympic content across devices. We began by designing a landing environment centered on two core entry points: “On Now” live coverage and curated Highlights, ensuring that users could immediately see what mattered most in that moment. From this foundation, we expanded into key audience needs for deeper exploration, building a sports-focused navigation framework, a spotlight section for featured athletes, and a medals experience that linked both to daily medal VOD compilations and real-time country rankings by medal count. These prototypes helped establish the core architecture for how fans would track stories, performances, and results throughout Paris 2024, ultimately informing the final multi-platform design system at global Olympic scale.</p>
@@ -46,11 +55,11 @@
     </section>
     <!-- Wireframes -->
      </section>
-    <section class="panel" style="margin-top:28px">
+    <section class="panel" style="margin-top:28px" data-track-section="hub_map">
          <img src="./assets/images/wireframes/WF Hub Map.png" alt="Hub Map — Lo-Fi Wireframe Exploration" style="width: 600px; border-radius:14px; margin-top:12px;">
     </section>
      </section>
-    <section class="grid g-2">
+    <section class="grid g-2" data-track-section="metadata_mapping">
         <div class="panel" style="margin-top:28px">
             <img src="./assets/images/wireframes/Hub - Gracenote Map-crop.png" alt="Metadata Mappings — Lo-Fi Wireframe Exploration" style="border-radius:14px; margin-top:12px;">
          </div>
@@ -68,7 +77,7 @@
     </section>
      </section>
 
-    <section class="grid g-2">
+    <section class="grid g-2" data-track-section="rail_content_types">
         <div class="panel">
             <h2>Rail/Tray Content Types</h2>
             <p>Deliver a seamless Olympics streaming experience across partner apps so fans can discover, watch, and return to live and on-demand moments — without friction. Build a component-driven system that adapts to real-time schedules, athlete stories, and platform constraints.</p>
@@ -81,7 +90,7 @@
     </section>
 
 
-     <section class="panel" style="margin-top:28px; background-color: #fff;">
+     <section class="panel" style="margin-top:28px; background-color: #fff;" data-track-section="hub_content_types">
       <div class="panel-light panel-light--row">
         <img src="./assets/images/wireframes/Hub-Content-Type.png" alt="Hub Content Type — Lo-Fi Wireframe Exploration">
         <img src="https://placehold.co/529x294" alt="">
@@ -95,17 +104,18 @@
          </div>
     </section>
      </section>
-    <section class="panel" style="margin-top:28px">
+    <section class="panel" style="margin-top:28px" data-track-section="medal_moments">
                  <img src="./assets/images/wireframes/Medal Moments@2x.png" alt="Medal Moments" style="border-radius:14px; margin-top:12px;">
     </section>
      </section>
-    <section class="panel" style="margin-top:28px">
+    <section class="panel" style="margin-top:28px" data-track-section="must_see">
                  <img src="./assets/images/wireframes/Must See Olympic Monents.png" alt="Must See Olympic Moments" style="border-radius:14px; margin-top:12px;">
     </section>
      </section>
-    <section class="panel" style="margin-top:28px">
+    <section class="panel" style="margin-top:28px" data-track-section="team_usa">
                  <img src="./assets/images/wireframes/Team USA.png" alt="Team USA" style="border-radius:14px; margin-top:12px;">
     </section>
 </div>
+  <script src="../../../js/case-analytics.js?v=20261228"></script>
 </body>
 </html>
