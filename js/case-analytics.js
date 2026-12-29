@@ -1,5 +1,6 @@
 /* GA4 events for case study pages. Needs the gtag.js snippet in <head> and
    <body data-case-study="name">. Mark sections with data-track-section="name".
+   Use data-track-location="name" to name a link area without counting views of it.
 
    case_section_view  a section reached the middle of the screen (once per page load)
    case_link_click    any link: where it sits, where it goes, last section seen
@@ -19,6 +20,12 @@
   function sectionOf(el) {
     var sec = el.closest('[data-track-section]');
     return sec ? sec.getAttribute('data-track-section') : 'none';
+  }
+
+  function linkLocation(link) {
+    var area = link.closest('[data-track-location]');
+    if (area) return area.getAttribute('data-track-location');
+    return link.closest('nav') ? 'breadcrumb' : sectionOf(link);
   }
 
   var sections = [].slice.call(document.querySelectorAll('[data-track-section]'));
@@ -47,7 +54,7 @@
       track('case_link_click', {
         link_text: link.textContent.replace(/[←→]/g, '').trim(),
         link_url: link.href,
-        link_location: link.closest('nav') ? 'breadcrumb' : sectionOf(link),
+        link_location: linkLocation(link),
         last_section: lastSection
       });
       return;
