@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1GG11TKL4C"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-1GG11TKL4C');
+  </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Lila — Voice-Enabled Memory Game | Chris Parsell</title>
@@ -10,7 +19,7 @@
   <link rel="stylesheet" href="../../../css/signal.css?v=20261214">
   <link rel="stylesheet" href="../../../css/pages/case.css?v=20261214">
 </head>
-<body>
+<body data-case-study="cogstate_lila">
   <div class="cs-bar">
     <nav aria-label="Breadcrumb">
       <a href="../../index.html"><span aria-hidden="true">←</span> Portfolio</a>
@@ -19,7 +28,7 @@
     <span class="cs-micro">XRIS.NET™ // P-03 LILA</span>
   </div>
 
-  <header class="cs-hero">
+  <header class="cs-hero" data-track-section="hero">
     <span class="cs-eyebrow">Case Study — Mobile UX</span>
     <h1>Lila</h1>
     <div>
@@ -40,7 +49,7 @@
 
   <main class="cs-shell">
     <!-- OBJECTIVE / PROBLEM -->
-    <section class="cs-brief">
+    <section class="cs-brief" data-track-section="objective_problem">
       <div>
         <h2>Objective</h2>
         <p>
@@ -71,7 +80,7 @@
     </section>
 
     <!-- APPROACH -->
-    <section class="cs-sec">
+    <section class="cs-sec" data-track-section="approach">
       <header>
         <div><div class="section-label">01 · Approach</div><h2>Approach</h2></div>
         <p>
@@ -90,7 +99,7 @@
     </section>
 
     <!-- RESEARCH & FLOWS -->
-    <section class="cs-sec">
+    <section class="cs-sec" data-track-section="research">
       <header>
         <div><div class="section-label">02 · Research</div><h2>Research &amp; Early Flows</h2></div>
         <p>
@@ -122,7 +131,7 @@
     </section>
 
     <!-- WIREFRAMES & DEVICE CHECK -->
-    <section class="cs-sec">
+    <section class="cs-sec" data-track-section="wireframes">
       <header>
         <div><div class="section-label">03 · Wireframes</div><h2>Wireframes &amp; Device Readiness</h2></div>
         <p>
@@ -151,7 +160,7 @@
     </section>
 
     <!-- ITERATIONS & HI-FI -->
-    <section class="cs-sec">
+    <section class="cs-sec" data-track-section="iterations">
       <header>
         <div><div class="section-label">04 · Iterations</div><h2>Iterations &amp; High-Fidelity Design</h2></div>
         <p>
@@ -176,7 +185,7 @@
     </section>
 
     <!-- KEY SCREENS -->
-    <section class="cs-sec">
+    <section class="cs-sec" data-track-section="key_screens">
       <header>
         <div><div class="section-label">05 · Key screens</div><h2>Key Screens</h2></div>
       </header>
@@ -197,7 +206,7 @@
     </section>
 
     <!-- VISUAL LANGUAGE -->
-    <section class="cs-sec">
+    <section class="cs-sec" data-track-section="visual_language">
       <header>
         <div><div class="section-label">06 · Visual language</div><h2>Visual Language</h2></div>
         <p>
@@ -219,7 +228,7 @@
     </section>
 
     <!-- REFLECTION -->
-    <section class="cs-close">
+    <section class="cs-close" data-track-section="reflection">
       <div class="section-label">07 · Reflection</div>
       <h2>Reflection</h2>
       <p>
@@ -234,5 +243,6 @@
 
     <div class="cs-end"><span>© Chris Parsell — Lila Case Study</span><span>XRIS.NET™ // END OF P-03</span></div>
   </main>
+  <script src="../../../js/case-analytics.js?v=20261230"></script>
 </body>
 </html>

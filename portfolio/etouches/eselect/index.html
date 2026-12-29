@@ -6,6 +6,15 @@
 <html ng-app="InVision" ng-controller="AppController" inv-key-combos lang="en">
 <!--<![endif]-->
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1GG11TKL4C"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-1GG11TKL4C');
+  </script>
 	<meta charset="utf-8" />
 	<title ng-bind="windowTitle">
 		InVision
@@ -58,6 +67,8 @@
 	<![endif]-->
 </head>
 <body
+	data-case-study="etouches_eselect"
+	data-track-screens
 	class="branding-invision"
 	ng-class="bodyClass"
 	ng-style="bodyStyle">
@@ -2253,5 +2264,6 @@ width="{{ Math.round(picture.width * (picture.displayScale || screen.displayScal
 </script> 
 
 
+  <script src="../../../js/case-analytics.js?v=20261230"></script>
 </body>
 </html>

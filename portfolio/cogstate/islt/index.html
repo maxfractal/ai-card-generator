@@ -25,14 +25,14 @@
   <!-- Shared portfolio stylesheet -->
   <link rel="stylesheet" href="./../../assets/style/21c-portfolio.css">
 </head>
-<body>
+<body data-case-study="cogstate_islt">
   <!-- HERO (gradient-only hero, same pattern as Lila) -->
-  <header class="hero">
+  <header class="hero" data-track-section="hero">
     <div class="hero-content">
       <div class="eyebrow">Case Study — Clinical UX</div>
       <h1>Improving UX for Cognitive Testing in Clinical Trials</h1>
 
-      <div class="nav">
+      <div class="nav" data-track-location="breadcrumb">
         <a href="../../index.html">Portfolio</a> |
         <a href="../../../index.html">Home</a>
       </div>
@@ -54,7 +54,7 @@
 
   <div class="wrap">
     <!-- OBJECTIVE / ROLE -->
-    <section class="grid g-2">
+    <section class="grid g-2" data-track-section="objective_problem">
       <div class="panel">
         <h2>Objective</h2>
         <p>
@@ -89,7 +89,7 @@
     </section>
 
     <!-- GOAL -->
-    <section class="panel">
+    <section class="panel" data-track-section="goal">
       <h2>Goal</h2>
       <p>
         The primary goal was to rethink the UI so raters could no longer “accidentally” input the wrong
@@ -104,7 +104,7 @@
     </section>
 
     <!-- USER RESEARCH -->
-    <section class="panel">
+    <section class="panel" data-track-section="user_research">
       <h2>User Research</h2>
       <p>
         I conducted a series of 30-minute interviews with 11 Rater Trainers and two internal support
@@ -122,7 +122,7 @@
     </section>
 
     <!-- WHAT IT WAS -->
-    <section class="panel">
+    <section class="panel" data-track-section="before">
       <h2>Before: What it was</h2>
       <p>
         The original ISLT app was underperforming in clinical studies and generating avoidable data
@@ -155,7 +155,7 @@
     </section>
 
     <!-- WHAT I DESIGNED -->
-    <section class="panel">
+    <section class="panel" data-track-section="after">
       <h2>After: What I designed</h2>
       <p>
         I designed a cleaner, more modern interface that not only reduced incoming data errors
@@ -184,7 +184,7 @@
     </section>
 
     <!-- WHAT IS ISLT? -->
-    <section class="panel-light">
+    <section class="panel-light" data-track-section="what_is_islt">
       <h2 style="color: #33017f;">What is the ISLT?</h2>
       <div class="grid g-2">
         <div>
@@ -214,7 +214,7 @@
     </section>
 
     <!-- WIREFLOWS: LOGIN & LANDING -->
-    <section class="panel">
+    <section class="panel" data-track-section="wireflow_login">
       <h2>Wireflow: Login &amp; Landing</h2>
       <p>
         I mapped the login and landing flows to make it easier for raters to see upcoming visits,
@@ -241,7 +241,7 @@
     </section>
 
     <!-- START GAME: ROUND 1 READ PHASE -->
-    <section class="panel">
+    <section class="panel" data-track-section="read_phase">
       <h2>Start Game — Round 1 Read Phase</h2>
       <p>
         The read phase needed to guide raters through reading each word clearly, pacing the session,
@@ -289,7 +289,7 @@
     </section>
 
     <!-- IN-GAME: RECALL PHASE -->
-    <section class="panel">
+    <section class="panel" data-track-section="recall_phase">
       <h2>In-Game — Recall Phase</h2>
       <p>
         The recall phase focused on making it easy for raters to quickly capture verbal responses,
@@ -361,7 +361,7 @@
     </section>
 
     <!-- STYLE GUIDE -->
-    <section class="panel-light">
+    <section class="panel-light" data-track-section="style_guide">
       <h2 class="purple-text" style="color:#33017f;">Style Guide</h2>
       <p style="color: #33017f;">
         The updated ISLT visual system aligned more closely with Cogstate’s brand while improving
@@ -390,7 +390,7 @@
     </section>
 
     <!-- REFLECTION -->
-    <section class="panel">
+    <section class="panel" data-track-section="reflection">
       <h2>Reflection</h2>
       <p>
         ISLT is a great example of how small UX decisions can have outsized impact on scientific
@@ -412,5 +412,6 @@
       document.body.classList.toggle('scrolled', scrolled);
     });
   </script>
+  <script src="../../../js/case-analytics.js?v=20261230"></script>
 </body>
 </html>
