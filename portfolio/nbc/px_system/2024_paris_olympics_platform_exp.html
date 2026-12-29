@@ -9,319 +9,57 @@
     content="How Chris Parsell led the content strategy and UX writing for NBCUniversal's multi-platform Olympic streaming experience."
   />
 
-  <style>
-    :root {
-      --bg: #05060a;
-      --bg-alt: #0d1018;
-      --panel: #111827;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.18);
-      --text: #f9fafb;
-      --muted: #9ca3af;
-      --border-subtle: #1f2933;
-      --radius-lg: 18px;
-      --radius-pill: 999px;
-      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.5);
-      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
-        "Inter", "Helvetica Neue", Arial, sans-serif;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      padding: 0;
-      font-family: var(--font-sans);
-      background: radial-gradient(circle at top left, #111827, #020617 55%);
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    .cs-shell {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 32px 20px 80px;
-    }
-
-    header {
-      display: grid;
-      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-      gap: 32px;
-      align-items: center;
-      margin-bottom: 48px;
-    }
-
-    @media (max-width: 800px) {
-      header {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 4px 14px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--accent-soft);
-      background: rgba(15, 23, 42, 0.7);
-      color: var(--muted);
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .pill-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: var(--accent);
-    }
-
-    h1 {
-      font-size: clamp(2.4rem, 4vw, 3rem);
-      margin: 16px 0 12px;
-    }
-
-    h1 span.highlight {
-      color: var(--accent);
-    }
-
-    .subtitle {
-      max-width: 32rem;
-      color: var(--muted);
-      font-size: 0.98rem;
-    }
-
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 18px;
-      padding: 18px 20px;
-      border-radius: var(--radius-lg);
-      background: linear-gradient(135deg, #020617, #0b1120);
-      border: 1px solid var(--border-subtle);
-    }
-
-    .meta-label {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .meta-value {
-      font-size: 0.95rem;
-    }
-
-    .hero-card {
-      border-radius: var(--radius-lg);
-      background: radial-gradient(circle at top, #0f172a, #020617);
-      border: 1px solid var(--border-subtle);
-      padding: 20px;
-      box-shadow: var(--shadow-soft);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-tagline {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .hero-kpi {
-      margin-top: 16px;
-      display: grid;
-      gap: 10px;
-      font-size: 0.85rem;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      border-radius: var(--radius-pill);
-      padding: 4px 10px;
-      font-size: 0.75rem;
-      border: 1px solid var(--accent-soft);
-      color: var(--accent);
-      background: rgba(15, 23, 42, 0.9);
-    }
-
-    .hero-orbit {
-      position: absolute;
-      inset: auto -40px -60px auto;
-      width: 210px;
-      height: 210px;
-      border-radius: 999px;
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      background: radial-gradient(circle at top, rgba(56, 189, 248, 0.13), transparent);
-      filter: blur(0.2px);
-    }
-
-    main {
-      display: grid;
-      grid-template-columns: minmax(0, 3.2fr) minmax(0, 1.8fr);
-      gap: 32px;
-    }
-
-    @media (max-width: 960px) {
-      main {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    section {
-      margin-bottom: 40px;
-    }
-
-    h2 {
-      font-size: 1.5rem;
-      margin-bottom: 8px;
-    }
-
-    h3 {
-      font-size: 1.05rem;
-      margin-top: 20px;
-      margin-bottom: 6px;
-    }
-
-    p {
-      margin: 0 0 8px;
-      font-size: 0.98rem;
-    }
-
-    ul {
-      padding-left: 1.1rem;
-      margin: 4px 0 10px;
-      font-size: 0.95rem;
-    }
-
-    li + li {
-      margin-top: 4px;
-    }
-
-    .aside {
-      position: sticky;
-      top: 24px;
-      align-self: flex-start;
-      border-radius: var(--radius-lg);
-      padding: 18px 18px 20px;
-      background: linear-gradient(145deg, #020617, #020617 45%, #0b1120);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--shadow-soft);
-      font-size: 0.9rem;
-    }
-
-    .aside h3 {
-      font-size: 0.95rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .badge-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-    }
-
-    .badge {
-      padding: 3px 8px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border-subtle);
-      background: rgba(15, 23, 42, 0.7);
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    .callout {
-      margin: 20px 0;
-      padding: 14px 14px 14px 16px;
-      border-radius: var(--radius-lg);
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid var(--accent-soft);
-      font-size: 0.9rem;
-    }
-
-    .callout-label {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--accent);
-      margin-bottom: 6px;
-      display: block;
-    }
-
-    .image-frame {
-      margin: 16px 0 4px;
-      border-radius: var(--radius-lg);
-      border: 1px dashed var(--border-subtle);
-      padding: 10px;
-      text-align: center;
-      font-size: 0.8rem;
-      color: var(--muted);
-      background: rgba(15, 23, 42, 0.7);
-    }
-
-    .section-label {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    footer {
-      margin-top: 32px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border-subtle);
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/signal.css?v=20261228">
+  <link rel="stylesheet" href="../../../css/pages/nbc-px.css?v=20261228">
 </head>
 
 <body>
+  <div class="nb-bar">
+    <nav aria-label="Breadcrumb">
+      <a href="../index.html"><span aria-hidden="true">←</span> NBCUniversal</a>
+      <a href="../../index.html">Portfolio</a>
+      <a href="../../../index.html">Home</a>
+    </nav>
+    <span class="nb-micro">XRIS.NET™ // P-01 · CS-02 PLATFORM EXPERIENCE</span>
+  </div>
+
+  <header class="px-hero">
+    <div class="px-hero-text">
+      <span class="px-eyebrow">Content Design · Case Study</span>
+      <h1>NBCUniversal Olympic Content Experience</h1>
+      <p class="subtitle">
+        Designing a unified content language, metadata model, and UX writing system
+        for how millions of fans discover, watch, and rewatch the Olympic Games
+        across Peacock, NBC Sports, MVPDs, and global streaming partners.
+      </p>
+    </div>
+    <figure class="px-art">
+      <img src="assets/img/hifi-sports-CROP.png" style="aspect-ratio: 1303 / 742; object-fit: cover; object-position: top;" alt="Paris 2024 TV interface with a sport filter bar above rows of swimming highlights and replays">
+    </figure>
+  </header>
+  <div class="px-hazard" aria-hidden="true"></div>
+
   <div class="cs-shell">
-    <header>
-      <div>
-        <div class="pill">
-          <span class="pill-dot"></span>
-          Content Design · Case Study
+    <div class="px-intro">
+      <div class="meta-grid">
+        <div>
+          <div class="meta-label">Role</div>
+          <div class="meta-value">Senior Product UX Manager · Content & Experience Strategy</div>
         </div>
-
-        <h1>
-          NBCUniversal Olympic
-          <span class="highlight">Content Experience</span>
-        </h1>
-
-        <p class="subtitle">
-          Designing a unified content language, metadata model, and UX writing system
-          for how millions of fans discover, watch, and rewatch the Olympic Games
-          across Peacock, NBC Sports, MVPDs, and global streaming partners.
-        </p>
-
-        <div class="meta-grid">
-          <div>
-            <div class="meta-label">Role</div>
-            <div class="meta-value">Senior Product UX Manager · Content & Experience Strategy</div>
-          </div>
-          <div>
-            <div class="meta-label">Company</div>
-            <div class="meta-value">NBCUniversal · Content Distribution / Platform Experience</div>
-          </div>
-          <div>
-            <div class="meta-label">Focus</div>
-            <div class="meta-value">Content design, metadata, UX writing, partner experience</div>
-          </div>
-          <div>
-            <div class="meta-label">Platforms</div>
-            <div class="meta-value">Peacock, NBC Sports, MVPDs, FAST, OTT partners</div>
-          </div>
+        <div>
+          <div class="meta-label">Company</div>
+          <div class="meta-value">NBCUniversal · Content Distribution / Platform Experience</div>
+        </div>
+        <div>
+          <div class="meta-label">Focus</div>
+          <div class="meta-value">Content design, metadata, UX writing, partner experience</div>
+        </div>
+        <div>
+          <div class="meta-label">Platforms</div>
+          <div class="meta-value">Peacock, NBC Sports, MVPDs, FAST, OTT partners</div>
         </div>
       </div>
 
@@ -338,10 +76,8 @@
           <span>• Clearer language around live vs replay, highlights, and medal coverage.</span>
           <span>• A reusable playbook for future Olympic Games and tentpole events.</span>
         </div>
-
-        <div class="hero-orbit"></div>
       </aside>
-    </header>
+    </div>
 
     <main>
       <article>
@@ -388,7 +124,7 @@
           </div>
 
           <div class="image-frame">
-            [Placeholder: Diagram of fragmented partner experiences before the new model.]
+            <!-- [Placeholder: Diagram of fragmented partner experiences before the new model.] -->
           </div>
         </section>
 
@@ -441,7 +177,7 @@
           </ul>
 
           <div class="image-frame">
-            [Placeholder: Screenshot or diagram from the Platform Experience Guidelines or Partner Playbook.]
+            <img src="assets/img/1_px-guidelines-tv-template.png" alt="Platform Experience Guidelines TV wireframe: a hero banner above On Now and Upcoming rails with Live and Re-Air badges">
           </div>
         </section>
 
@@ -495,7 +231,7 @@
           </p>
 
           <div class="image-frame">
-            [Placeholder: Sample before/after of event card language or medal hub copy.]
+            <!-- [Placeholder: Sample before/after of event card language or medal hub copy.] -->
           </div>
         </section>
 
@@ -587,6 +323,8 @@
         </ul>
       </aside>
     </main>
+
+    <div class="px-end" aria-hidden="true"><span>© Christopher Parsell</span><span>XRIS.NET™ // END OF CS-02</span></div>
   </div>
 </body>
 </html>
