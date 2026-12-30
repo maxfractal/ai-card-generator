@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS-Unified Search</title>
+</head>
+<body>
+    <h1>AWS-Unified Search</h1>
+    <p>Welcome to the AWS-Unified Search interface. Here you can explore and search across various AWS services and resources.</p>
+
+    <h1>Unified Search Settings Features</h1>
+    <pre>Unified Search Settings
+    1. Who is the customer?
+        a. Primarily DevOps, Developer, IT Professional who are using the Console daily and want a highly customized experience
+        b. Maybe IT Leader, Business User, Business Decision Maker
+        c. Console users and specifically Unified Search users
+    2. What is the customer problem or opportunity?
+        a. Customers can’t control search results in Unified Search
+        b. Customers can’t control the order of search results - no way to sort categories or sort within categories
+        c. We show search results across multiple categories: services, features, blogs, documentation, knowledge articles, tutorials, events, and marketplaces. Customers may not want to see results in those categories
+    3. What is the most important customer benefit?
+        a. Customer gets to their destination as quickly as possible after searching for something.
+    1. How do you know what a customers wants or needs?
+        a. [TO DO]
+    2. What does the customer experience look like
+        a. AWS launches Unified Search Settings
+        b. Now customers can toggle search categories on/off, change the order of search categories, and also choose the order for search results within a category.
+</pre>
+<h1>Unified Search Challenges</h1>
+<p>
+    the hotly debated topics (HDT) between the Resource Explorer API and Unified Search integration. The outstanding themes come from ongoing technical discussions, cross-team dependencies, user research, and feedback from UXSO. 
+</p>
+<p>
+    Both teams (Unified Search and Resource Explorer) have completed individual UXDR’s with each design having been successfully signed-off by the UXSO. The current roadmap for resource search has an IA date of 6/2/2022 and a GA date of 6/23/2022. Resource explorer and the Kraken API are currently in IA and have a GA date of 5/4/2022.
+</p>
+<p>
+With resource search’s IA date just over a month away, our goal for today’s meeting is to understand how does the open HDT’s summarized below impact the timelines for Kraken and can close any of the HDT topics. 
+</p>
+<pre>
+    Hotly debated topics
+The HDT listed below span a couple of different topics from how do we address potential performance issues from API integration to mechanism’s like what levers do we want in place to address feedback once we are live with resource explorer. 
+
+1. Resource Search Experience
+Currently Unified Search supports autocomplete and search ahead features. Kraken at launch doesn’t support these features. 
+
+For Kraken to begin implementing these for launch, the Unified Search team would need to increase the current debounce rate to 300ms from its current 100ms. The search team would rather look at usage during the IA period and determine if any adjustments for rate limiting are required for improving performance.
+
+Risks: If we keep the debounce rate at 100ms it can possibly lead to longing times for the results to can be perceived as poor performance by the user and layout shifts in the UI. 
+
+Conversely, increasing debounce (or adjusting throttling) won’t resolve high latency issues. The search team wants to review the performance during IA, identify any performance issues, and adjust accordingly. 
+
+Hotly Debated Topic: Do we increase debounce rate now (Kraken) or wait to review performance during IA? (Search)
+
+
+2. Using a Wildcard * instead of 2 character type ahead solution in search
+
+To remove a blocker for launch, Unified Search agreed to the Kraken API temporarily adding a wildcard star in the search queries. The Unified Search team would like the resource search experience to follow what we currently have in Unified Search with partial matching on 2 characters to invoke type ahead . Additionally, the wildcard solution is not aligned with other external API’s are like Docs and Marketing.
+
+Risks: Disconnected experience between Unified search and resource search.
+
+Hotly Debated Topic: Need a commitment and an ECD from the Kraken team for removing the stop gap solution (wildcard) and implementing the 2 character type ahead pattern.
+
+
+3. Improve search relevancy for multi-word search
+At launch, the Kraken search API is an expensive query that has a limited number of searches it will perform for free per month per account (3 transaction per second (TPS) at the free tier.) In addition to the risk of having multiple users per account inadvertently trigger extraneous calls to Kraken, there are other scenarios that can impact experience post launch that we can’t account for today. For example, Unified Search is dependent on the Kraken API for the relevancy of the results to the users query. The Search team has seen through testing in a POC that the results coming back from Kraken API didn’t accurate reflect to the initial search query.
+
+Risks: Who should own these issues post launch? What are the escalations channels,
+
+Hotly Debated Topic: The Unified Search team would like a commitment that if issues like these are raised, they will be addressed by the Kraken team with urgency and an ECD. Prior to GA, we would like to setup a mechanism for addressing this feedback and would like leadership to define how this feedback should treated? (Sev2 or Sev3.)
+
+
+</pre>
+
+</body>
+</html>
